@@ -181,7 +181,7 @@ class GatewayClient:
             result.gateway_reachable = self._ping_url(self.base_url)
         else:
             for port in OFFICIAL_GATEWAY_PORTS:
-                if self._tcp_port_open("127.0.0.1", port, timeout=0.08):
+                if self._tcp_port_open("127.0.0.1", port, timeout=0.03):
                     result.gateway_port = port
                     result.gateway_url = f"http://127.0.0.1:{port}/mcp"
                     result.gateway_reachable = True

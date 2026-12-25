@@ -1,0 +1,138 @@
+{"type":"DOCHEAD"}||{"docType":"SYMBOL","client":"eda-guard-fixture-gen","uuid":"sym_CAP_2P","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"meta_CAP_2P"}||{"docType":2,"name":"CAP_2P","attributes":{}}|
+{"type":"CANVAS","ticket":2,"id":"cvs_CAP_2P"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"PIN","ticket":10,"id":"CAP_2P_p1"}||{"partId":"sym_CAP_2P","x":-20,"y":0,"dotX":-20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":11,"id":"CAP_2P_p1_PinNumber"}||{"parentId":"CAP_2P_p1","key":"Pin Number","value":"1"}|
+{"type":"ATTR","ticket":12,"id":"CAP_2P_p1_PinName"}||{"parentId":"CAP_2P_p1","key":"Pin Name","value":"1"}|
+{"type":"ATTR","ticket":13,"id":"CAP_2P_p1_PinType"}||{"parentId":"CAP_2P_p1","key":"Pin Type","value":"PASSIVE"}|
+{"type":"PIN","ticket":14,"id":"CAP_2P_p2"}||{"partId":"sym_CAP_2P","x":20,"y":0,"dotX":20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":15,"id":"CAP_2P_p2_PinNumber"}||{"parentId":"CAP_2P_p2","key":"Pin Number","value":"2"}|
+{"type":"ATTR","ticket":16,"id":"CAP_2P_p2_PinName"}||{"parentId":"CAP_2P_p2","key":"Pin Name","value":"2"}|
+{"type":"ATTR","ticket":17,"id":"CAP_2P_p2_PinType"}||{"parentId":"CAP_2P_p2","key":"Pin Type","value":"PASSIVE"}|
+{"type":"DOCHEAD"}||{"docType":"SYMBOL","client":"eda-guard-fixture-gen","uuid":"sym_CONN_4P","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"meta_CONN_4P"}||{"docType":2,"name":"CONN_4P","attributes":{}}|
+{"type":"CANVAS","ticket":2,"id":"cvs_CONN_4P"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"PIN","ticket":10,"id":"CONN_4P_p1"}||{"partId":"sym_CONN_4P","x":-30,"y":30,"dotX":-30,"dotY":30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":11,"id":"CONN_4P_p1_PinNumber"}||{"parentId":"CONN_4P_p1","key":"Pin Number","value":"1"}|
+{"type":"ATTR","ticket":12,"id":"CONN_4P_p1_PinName"}||{"parentId":"CONN_4P_p1","key":"Pin Name","value":"P1"}|
+{"type":"ATTR","ticket":13,"id":"CONN_4P_p1_PinType"}||{"parentId":"CONN_4P_p1","key":"Pin Type","value":"POWER"}|
+{"type":"PIN","ticket":14,"id":"CONN_4P_p2"}||{"partId":"sym_CONN_4P","x":-30,"y":10,"dotX":-30,"dotY":10,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":15,"id":"CONN_4P_p2_PinNumber"}||{"parentId":"CONN_4P_p2","key":"Pin Number","value":"2"}|
+{"type":"ATTR","ticket":16,"id":"CONN_4P_p2_PinName"}||{"parentId":"CONN_4P_p2","key":"Pin Name","value":"P2"}|
+{"type":"ATTR","ticket":17,"id":"CONN_4P_p2_PinType"}||{"parentId":"CONN_4P_p2","key":"Pin Type","value":"POWER"}|
+{"type":"PIN","ticket":18,"id":"CONN_4P_p3"}||{"partId":"sym_CONN_4P","x":-30,"y":-10,"dotX":-30,"dotY":-10,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":19,"id":"CONN_4P_p3_PinNumber"}||{"parentId":"CONN_4P_p3","key":"Pin Number","value":"3"}|
+{"type":"ATTR","ticket":20,"id":"CONN_4P_p3_PinName"}||{"parentId":"CONN_4P_p3","key":"Pin Name","value":"P3"}|
+{"type":"ATTR","ticket":21,"id":"CONN_4P_p3_PinType"}||{"parentId":"CONN_4P_p3","key":"Pin Type","value":"BIDIRECTIONAL"}|
+{"type":"PIN","ticket":22,"id":"CONN_4P_p4"}||{"partId":"sym_CONN_4P","x":-30,"y":-30,"dotX":-30,"dotY":-30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":23,"id":"CONN_4P_p4_PinNumber"}||{"parentId":"CONN_4P_p4","key":"Pin Number","value":"4"}|
+{"type":"ATTR","ticket":24,"id":"CONN_4P_p4_PinName"}||{"parentId":"CONN_4P_p4","key":"Pin Name","value":"P4"}|
+{"type":"ATTR","ticket":25,"id":"CONN_4P_p4_PinType"}||{"parentId":"CONN_4P_p4","key":"Pin Type","value":"BIDIRECTIONAL"}|
+{"type":"DOCHEAD"}||{"docType":"SYMBOL","client":"eda-guard-fixture-gen","uuid":"sym_MCU_6P","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"meta_MCU_6P"}||{"docType":2,"name":"MCU_6P","attributes":{}}|
+{"type":"CANVAS","ticket":2,"id":"cvs_MCU_6P"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"PIN","ticket":10,"id":"MCU_6P_p1"}||{"partId":"sym_MCU_6P","x":-40,"y":30,"dotX":-40,"dotY":30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":11,"id":"MCU_6P_p1_PinNumber"}||{"parentId":"MCU_6P_p1","key":"Pin Number","value":"1"}|
+{"type":"ATTR","ticket":12,"id":"MCU_6P_p1_PinName"}||{"parentId":"MCU_6P_p1","key":"Pin Name","value":"VDD"}|
+{"type":"ATTR","ticket":13,"id":"MCU_6P_p1_PinType"}||{"parentId":"MCU_6P_p1","key":"Pin Type","value":"POWER"}|
+{"type":"PIN","ticket":14,"id":"MCU_6P_p2"}||{"partId":"sym_MCU_6P","x":-40,"y":-30,"dotX":-40,"dotY":-30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":15,"id":"MCU_6P_p2_PinNumber"}||{"parentId":"MCU_6P_p2","key":"Pin Number","value":"2"}|
+{"type":"ATTR","ticket":16,"id":"MCU_6P_p2_PinName"}||{"parentId":"MCU_6P_p2","key":"Pin Name","value":"GND"}|
+{"type":"ATTR","ticket":17,"id":"MCU_6P_p2_PinType"}||{"parentId":"MCU_6P_p2","key":"Pin Type","value":"POWER"}|
+{"type":"PIN","ticket":18,"id":"MCU_6P_p3"}||{"partId":"sym_MCU_6P","x":-40,"y":0,"dotX":-40,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":19,"id":"MCU_6P_p3_PinNumber"}||{"parentId":"MCU_6P_p3","key":"Pin Number","value":"3"}|
+{"type":"ATTR","ticket":20,"id":"MCU_6P_p3_PinName"}||{"parentId":"MCU_6P_p3","key":"Pin Name","value":"NRST"}|
+{"type":"ATTR","ticket":21,"id":"MCU_6P_p3_PinType"}||{"parentId":"MCU_6P_p3","key":"Pin Type","value":"INPUT"}|
+{"type":"PIN","ticket":22,"id":"MCU_6P_p4"}||{"partId":"sym_MCU_6P","x":40,"y":30,"dotX":40,"dotY":30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":23,"id":"MCU_6P_p4_PinNumber"}||{"parentId":"MCU_6P_p4","key":"Pin Number","value":"4"}|
+{"type":"ATTR","ticket":24,"id":"MCU_6P_p4_PinName"}||{"parentId":"MCU_6P_p4","key":"Pin Name","value":"IO1"}|
+{"type":"ATTR","ticket":25,"id":"MCU_6P_p4_PinType"}||{"parentId":"MCU_6P_p4","key":"Pin Type","value":"BIDIRECTIONAL"}|
+{"type":"PIN","ticket":26,"id":"MCU_6P_p5"}||{"partId":"sym_MCU_6P","x":40,"y":0,"dotX":40,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":27,"id":"MCU_6P_p5_PinNumber"}||{"parentId":"MCU_6P_p5","key":"Pin Number","value":"5"}|
+{"type":"ATTR","ticket":28,"id":"MCU_6P_p5_PinName"}||{"parentId":"MCU_6P_p5","key":"Pin Name","value":"IO2"}|
+{"type":"ATTR","ticket":29,"id":"MCU_6P_p5_PinType"}||{"parentId":"MCU_6P_p5","key":"Pin Type","value":"BIDIRECTIONAL"}|
+{"type":"PIN","ticket":30,"id":"MCU_6P_p6"}||{"partId":"sym_MCU_6P","x":40,"y":-30,"dotX":40,"dotY":-30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":31,"id":"MCU_6P_p6_PinNumber"}||{"parentId":"MCU_6P_p6","key":"Pin Number","value":"6"}|
+{"type":"ATTR","ticket":32,"id":"MCU_6P_p6_PinName"}||{"parentId":"MCU_6P_p6","key":"Pin Name","value":"IO3"}|
+{"type":"ATTR","ticket":33,"id":"MCU_6P_p6_PinType"}||{"parentId":"MCU_6P_p6","key":"Pin Type","value":"BIDIRECTIONAL"}|
+{"type":"DOCHEAD"}||{"docType":"SYMBOL","client":"eda-guard-fixture-gen","uuid":"sym_RES_2P","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"meta_RES_2P"}||{"docType":2,"name":"RES_2P","attributes":{}}|
+{"type":"CANVAS","ticket":2,"id":"cvs_RES_2P"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"PIN","ticket":10,"id":"RES_2P_p1"}||{"partId":"sym_RES_2P","x":-20,"y":0,"dotX":-20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":11,"id":"RES_2P_p1_PinNumber"}||{"parentId":"RES_2P_p1","key":"Pin Number","value":"1"}|
+{"type":"ATTR","ticket":12,"id":"RES_2P_p1_PinName"}||{"parentId":"RES_2P_p1","key":"Pin Name","value":"1"}|
+{"type":"ATTR","ticket":13,"id":"RES_2P_p1_PinType"}||{"parentId":"RES_2P_p1","key":"Pin Type","value":"PASSIVE"}|
+{"type":"PIN","ticket":14,"id":"RES_2P_p2"}||{"partId":"sym_RES_2P","x":20,"y":0,"dotX":20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":15,"id":"RES_2P_p2_PinNumber"}||{"parentId":"RES_2P_p2","key":"Pin Number","value":"2"}|
+{"type":"ATTR","ticket":16,"id":"RES_2P_p2_PinName"}||{"parentId":"RES_2P_p2","key":"Pin Name","value":"2"}|
+{"type":"ATTR","ticket":17,"id":"RES_2P_p2_PinType"}||{"parentId":"RES_2P_p2","key":"Pin Type","value":"PASSIVE"}|
+{"type":"DOCHEAD"}||{"docType":"SCH_PAGE","client":"eda-guard-fixture-gen","uuid":"sht_case2_esp32_eco_old_p1","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"CANVAS","ticket":1,"id":"sch_canvas"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"COMPONENT","ticket":100,"id":"sch_c1_U1"}||{"partId":"sym_MCU_6P","symbolId":"sym_MCU_6P","x":340,"y":260,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":101,"id":"sch_c1_U1_Designator"}||{"parentId":"sch_c1_U1","key":"Designator","value":"U1"}|
+{"type":"ATTR","ticket":102,"id":"sch_c1_U1_Value"}||{"parentId":"sch_c1_U1","key":"Value","value":"ESP32-S3"}|
+{"type":"ATTR","ticket":103,"id":"sch_c1_U1_Footprint"}||{"parentId":"sch_c1_U1","key":"Footprint","value":"QFN-6-MOD"}|
+{"type":"WIRE","ticket":104,"id":"wg_U1_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":105,"id":"wl_U1_1"}||{"startX":300.0,"startY":290.0,"endX":270.0,"endY":290.0,"lineGroup":"wg_U1_1"}|
+{"type":"ATTR","ticket":106,"id":"wn_wg_U1_1"}||{"parentId":"wg_U1_1","key":"NET","value":"3V3"}|
+{"type":"WIRE","ticket":107,"id":"wg_U1_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":108,"id":"wl_U1_2"}||{"startX":300.0,"startY":230.0,"endX":270.0,"endY":230.0,"lineGroup":"wg_U1_2"}|
+{"type":"ATTR","ticket":109,"id":"wn_wg_U1_2"}||{"parentId":"wg_U1_2","key":"NET","value":"GND"}|
+{"type":"WIRE","ticket":110,"id":"wg_U1_3"}||{"zIndex":10}|
+{"type":"LINE","ticket":111,"id":"wl_U1_3"}||{"startX":300.0,"startY":260.0,"endX":270.0,"endY":260.0,"lineGroup":"wg_U1_3"}|
+{"type":"ATTR","ticket":112,"id":"wn_wg_U1_3"}||{"parentId":"wg_U1_3","key":"NET","value":"EN"}|
+{"type":"WIRE","ticket":113,"id":"wg_U1_4"}||{"zIndex":10}|
+{"type":"LINE","ticket":114,"id":"wl_U1_4"}||{"startX":380.0,"startY":290.0,"endX":410.0,"endY":290.0,"lineGroup":"wg_U1_4"}|
+{"type":"ATTR","ticket":115,"id":"wn_wg_U1_4"}||{"parentId":"wg_U1_4","key":"NET","value":"UART_TX"}|
+{"type":"WIRE","ticket":116,"id":"wg_U1_5"}||{"zIndex":10}|
+{"type":"LINE","ticket":117,"id":"wl_U1_5"}||{"startX":380.0,"startY":260.0,"endX":410.0,"endY":260.0,"lineGroup":"wg_U1_5"}|
+{"type":"ATTR","ticket":118,"id":"wn_wg_U1_5"}||{"parentId":"wg_U1_5","key":"NET","value":"UART_RX"}|
+{"type":"WIRE","ticket":119,"id":"wg_U1_6"}||{"zIndex":10}|
+{"type":"LINE","ticket":120,"id":"wl_U1_6"}||{"startX":380.0,"startY":230.0,"endX":410.0,"endY":230.0,"lineGroup":"wg_U1_6"}|
+{"type":"ATTR","ticket":121,"id":"wn_wg_U1_6"}||{"parentId":"wg_U1_6","key":"NET","value":"I2C_SDA"}|
+{"type":"COMPONENT","ticket":122,"id":"sch_c2_C1"}||{"partId":"sym_CAP_2P","symbolId":"sym_CAP_2P","x":200,"y":380,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":123,"id":"sch_c2_C1_Designator"}||{"parentId":"sch_c2_C1","key":"Designator","value":"C1"}|
+{"type":"ATTR","ticket":124,"id":"sch_c2_C1_Value"}||{"parentId":"sch_c2_C1","key":"Value","value":"100nF"}|
+{"type":"ATTR","ticket":125,"id":"sch_c2_C1_Footprint"}||{"parentId":"sch_c2_C1","key":"Footprint","value":"C0603"}|
+{"type":"WIRE","ticket":126,"id":"wg_C1_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":127,"id":"wl_C1_1"}||{"startX":180.0,"startY":380.0,"endX":150.0,"endY":380.0,"lineGroup":"wg_C1_1"}|
+{"type":"ATTR","ticket":128,"id":"wn_wg_C1_1"}||{"parentId":"wg_C1_1","key":"NET","value":"3V3"}|
+{"type":"WIRE","ticket":129,"id":"wg_C1_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":130,"id":"wl_C1_2"}||{"startX":220.0,"startY":380.0,"endX":250.0,"endY":380.0,"lineGroup":"wg_C1_2"}|
+{"type":"ATTR","ticket":131,"id":"wn_wg_C1_2"}||{"parentId":"wg_C1_2","key":"NET","value":"GND"}|
+{"type":"COMPONENT","ticket":132,"id":"sch_c3_R1"}||{"partId":"sym_RES_2P","symbolId":"sym_RES_2P","x":200,"y":160,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":133,"id":"sch_c3_R1_Designator"}||{"parentId":"sch_c3_R1","key":"Designator","value":"R1"}|
+{"type":"ATTR","ticket":134,"id":"sch_c3_R1_Value"}||{"parentId":"sch_c3_R1","key":"Value","value":"10k"}|
+{"type":"ATTR","ticket":135,"id":"sch_c3_R1_Footprint"}||{"parentId":"sch_c3_R1","key":"Footprint","value":"R0603"}|
+{"type":"WIRE","ticket":136,"id":"wg_R1_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":137,"id":"wl_R1_1"}||{"startX":180.0,"startY":160.0,"endX":150.0,"endY":160.0,"lineGroup":"wg_R1_1"}|
+{"type":"ATTR","ticket":138,"id":"wn_wg_R1_1"}||{"parentId":"wg_R1_1","key":"NET","value":"3V3"}|
+{"type":"WIRE","ticket":139,"id":"wg_R1_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":140,"id":"wl_R1_2"}||{"startX":220.0,"startY":160.0,"endX":250.0,"endY":160.0,"lineGroup":"wg_R1_2"}|
+{"type":"ATTR","ticket":141,"id":"wn_wg_R1_2"}||{"parentId":"wg_R1_2","key":"NET","value":"EN"}|
+{"type":"COMPONENT","ticket":142,"id":"sch_c4_R2"}||{"partId":"sym_RES_2P","symbolId":"sym_RES_2P","x":540,"y":160,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":143,"id":"sch_c4_R2_Designator"}||{"parentId":"sch_c4_R2","key":"Designator","value":"R2"}|
+{"type":"ATTR","ticket":144,"id":"sch_c4_R2_Value"}||{"parentId":"sch_c4_R2","key":"Value","value":"4.7k"}|
+{"type":"ATTR","ticket":145,"id":"sch_c4_R2_Footprint"}||{"parentId":"sch_c4_R2","key":"Footprint","value":"R0603"}|
+{"type":"WIRE","ticket":146,"id":"wg_R2_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":147,"id":"wl_R2_1"}||{"startX":520.0,"startY":160.0,"endX":490.0,"endY":160.0,"lineGroup":"wg_R2_1"}|
+{"type":"ATTR","ticket":148,"id":"wn_wg_R2_1"}||{"parentId":"wg_R2_1","key":"NET","value":"3V3"}|
+{"type":"WIRE","ticket":149,"id":"wg_R2_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":150,"id":"wl_R2_2"}||{"startX":560.0,"startY":160.0,"endX":590.0,"endY":160.0,"lineGroup":"wg_R2_2"}|
+{"type":"ATTR","ticket":151,"id":"wn_wg_R2_2"}||{"parentId":"wg_R2_2","key":"NET","value":"I2C_SDA"}|
+{"type":"COMPONENT","ticket":152,"id":"sch_c5_J1"}||{"partId":"sym_CONN_4P","symbolId":"sym_CONN_4P","x":620,"y":320,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":153,"id":"sch_c5_J1_Designator"}||{"parentId":"sch_c5_J1","key":"Designator","value":"J1"}|
+{"type":"ATTR","ticket":154,"id":"sch_c5_J1_Value"}||{"parentId":"sch_c5_J1","key":"Value","value":"UART_HDR4"}|
+{"type":"ATTR","ticket":155,"id":"sch_c5_J1_Footprint"}||{"parentId":"sch_c5_J1","key":"Footprint","value":"HDR_1X4"}|
+{"type":"WIRE","ticket":156,"id":"wg_J1_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":157,"id":"wl_J1_1"}||{"startX":590.0,"startY":350.0,"endX":560.0,"endY":350.0,"lineGroup":"wg_J1_1"}|
+{"type":"ATTR","ticket":158,"id":"wn_wg_J1_1"}||{"parentId":"wg_J1_1","key":"NET","value":"3V3"}|
+{"type":"WIRE","ticket":159,"id":"wg_J1_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":160,"id":"wl_J1_2"}||{"startX":590.0,"startY":330.0,"endX":560.0,"endY":330.0,"lineGroup":"wg_J1_2"}|
+{"type":"ATTR","ticket":161,"id":"wn_wg_J1_2"}||{"parentId":"wg_J1_2","key":"NET","value":"GND"}|
+{"type":"WIRE","ticket":162,"id":"wg_J1_3"}||{"zIndex":10}|
+{"type":"LINE","ticket":163,"id":"wl_J1_3"}||{"startX":590.0,"startY":310.0,"endX":560.0,"endY":310.0,"lineGroup":"wg_J1_3"}|
+{"type":"ATTR","ticket":164,"id":"wn_wg_J1_3"}||{"parentId":"wg_J1_3","key":"NET","value":"UART_TX"}|
+{"type":"WIRE","ticket":165,"id":"wg_J1_4"}||{"zIndex":10}|
+{"type":"LINE","ticket":166,"id":"wl_J1_4"}||{"startX":590.0,"startY":290.0,"endX":560.0,"endY":290.0,"lineGroup":"wg_J1_4"}|
+{"type":"ATTR","ticket":167,"id":"wn_wg_J1_4"}||{"parentId":"wg_J1_4","key":"NET","value":"UART_RX"}|

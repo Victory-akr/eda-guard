@@ -49,6 +49,15 @@ def _verdict_label(verdict: str) -> str:
     return mapping.get(verdict, verdict)
 
 
+def _fmt_kv(val: Any) -> str:
+    if val is None or val == "":
+        return "—"
+    if isinstance(val, dict):
+        return ", ".join(f"{k}={v}" for k, v in val.items())
+    s = str(val)
+    return s if len(s) <= 72 else s[:69] + "..."
+
+
 def generate_html_report(
     report: VerificationReport,
     model: ProjectModel,
@@ -60,8 +69,8 @@ def generate_html_report(
     findings = report.all_findings
     active_eco = eco_report or report.eco_report
 
-    pcb_svg = render_pcb_svg(model, findings, width=820, height=420)
-    sch_svg = render_schematic_svg(model, findings, width=820, height=420)
+    pcb_svg = render_pcb_svg(model, findings, width=820, height=500)
+    sch_svg = render_schematic_svg(model, findings, width=820, height=500)
 
     passed_gates = sum(1 for g in report.gates if g.status == GateStatus.PASS)
     total_gates = len(report.gates)
@@ -110,9 +119,9 @@ def generate_html_report(
             f'<td><div class="fw-500">{_e(f.title)}</div><div class="sub">{_e(f.message)}</div>'
             + (f'<div class="suggest">建议：{_e(f.suggestion)}</div>' if f.suggestion else "")
             + "</td>"
-            f'<td class="mono">{_e(loc_txt)}</td>'
-            f'<td class="num mono">{_e(coord_txt)}</td>'
-            f'<td>{"可自动补丁" if f.auto_fixable else "人工复核"}</td>'
+            f'<td class="mono nowrap">{_e(loc_txt)}</td>'
+            f'<td class="num mono nowrap">{_e(coord_txt)}</td>'
+            f'<td class="nowrap">{"可自动补丁" if f.auto_fixable else "人工复核"}</td>'
             "</tr>"
         )
 
@@ -134,8 +143,8 @@ def generate_html_report(
                 f"<td>{_severity_pill(c.severity)}</td>"
                 f'<td class="mono">{_e(c.entity)}</td>'
                 f'<td><div class="fw-500">{_e(c.summary)}</div><div class="sub">{_e(c.risk_reason)}</div></td>'
-                f'<td class="mono">{_e(c.before if c.before is not None else "—")}</td>'
-                f'<td class="mono">{_e(c.after if c.after is not None else "—")}</td>'
+                f'<td class="mono">{_e(_fmt_kv(c.before))}</td>'
+                f'<td class="mono">{_e(_fmt_kv(c.after))}</td>'
                 "</tr>"
             )
         eco_body = (
@@ -178,23 +187,24 @@ def generate_html_report(
         after_s = autofix_summary.get("after_summary", {})
         patch_res = autofix_summary.get("patch_result") or {}
         ops = patch_res.get("applied_ops") or []
+        snap_name = Path(str(patch_res.get("snapshot_dir"))).name if patch_res.get("snapshot_dir") else "DRY-RUN"
         op_rows = "".join(
-            f"<tr><td class=\"mono fw-600\">{_e(op.get('op_id'))}</td>"
+            f"<tr><td class=\"mono fw-600 nowrap\">{_e(op.get('op_id'))}</td>"
             f"<td>{_e(op.get('description'))}</td>"
-            f"<td class=\"mono\">{_e(op.get('target_file'))}</td>"
-            f"<td class=\"mono\">{_e(op.get('before_snapshot'))}</td>"
-            f"<td class=\"mono\">{_e(op.get('after_snapshot'))}</td></tr>"
+            f"<td class=\"mono nowrap\">{_e(op.get('target_file'))}</td>"
+            f"<td class=\"mono\">{_e(_fmt_kv(op.get('before_snapshot')))}</td>"
+            f"<td class=\"mono\">{_e(_fmt_kv(op.get('after_snapshot')))}</td></tr>"
             for op in ops
         ) or '<tr><td colspan="5" class="empty-cell">本次运行未执行补丁修改。</td></tr>'
 
         autofix_section_html = f"""
         <section class="panel">
           <div class="panel-head">
-            <div>
+            <div style="min-width:0;">
               <h2>防幻觉自动修复闭环记录（Snapshot → Patch → Re-Verify）</h2>
-              <p class="sub">修复前问题数 {before_s.get('total_findings', 0)}（{_e(before_s.get('overall_status'))}） → 修复后问题数 {after_s.get('total_findings', 0)}（{_e(after_s.get('overall_status'))}） · 回滚快照：{_e(patch_res.get('snapshot_dir') or 'DRY-RUN')}</p>
+              <p class="sub">修复前问题数 {before_s.get('total_findings', 0)}（{_e(before_s.get('overall_status'))}） → 修复后问题数 {after_s.get('total_findings', 0)}（{_e(after_s.get('overall_status'))}） · 回滚快照：<span class="mono">{_e(snap_name)}</span></p>
             </div>
-            <div>{_status_pill(after_s.get('overall_status', 'CONDITIONAL'))}</div>
+            <div style="flex-shrink:0;">{_status_pill(after_s.get('overall_status', 'CONDITIONAL'))}</div>
           </div>
           <div class="table-wrap">
             <table>
@@ -370,6 +380,7 @@ def generate_html_report(
     .finding-row.selected {{ background: #edf4fc; }}
     .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
     .mono {{ font-family: var(--font-mono); font-size: 12px; }}
+    .nowrap {{ white-space: nowrap; }}
     .fw-500 {{ font-weight: 500; }}
     .fw-600 {{ font-weight: 600; }}
     .empty-cell {{ text-align: center; color: var(--faint); padding: 24px 14px; }}

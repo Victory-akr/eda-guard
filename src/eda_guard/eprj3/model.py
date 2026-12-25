@@ -661,14 +661,14 @@ def _populate_schematic(
                 if pin.net:
                     model.sch_netlist.setdefault(pin.net, set()).add((comp.designator, pin.pin_number))
             else:
-                # 检测是否落在了导线中段或距离端点很近（0.01 < d <= 25，即 0.1~250 mil）
+                # 检测是否落在了导线中段或距离端点微偏移（0.01 < d <= 8.0，即 0.1~80 mil，低于常规引脚栅格间距避免误吸附相邻脚）
                 best_dist = 1e9
                 best_wire: SchWireSegment | None = None
                 for w in page_wires:
                     d_start = point_distance((pin.x, pin.y), (w.start_x, w.start_y))
                     d_end = point_distance((pin.x, pin.y), (w.end_x, w.end_y))
                     d_ep = min(d_start, d_end)
-                    if 0.01 < d_ep <= 25.0 and d_ep < best_dist:
+                    if 0.01 < d_ep <= 8.0 and d_ep < best_dist:
                         best_dist = d_ep
                         best_wire = w
 

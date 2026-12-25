@@ -37,8 +37,8 @@ def render_pcb_svg(
     model: ProjectModel,
     findings: list[Finding],
     *,
-    width: int = 860,
-    height: int = 440,
+    width: int = 820,
+    height: int = 500,
 ) -> str:
     """将 PCB 板框、走线、器件、焊盘与故障靶心圈渲染为真实比例 SVG。"""
     pts: list[tuple[float, float]] = []
@@ -68,10 +68,10 @@ def render_pcb_svg(
             "当前工程不含可绘制的 PCB 几何记录</text></svg>"
         )
 
-    bx0, by0, bx1, by1 = _compute_bounds(pts, pad_ratio=0.16, min_pad=90.0)
+    bx0, by0, bx1, by1 = _compute_bounds(pts, pad_ratio=0.10, min_pad=75.0)
     bw = bx1 - bx0
     bh = by1 - by0
-    scale = min((width - 48) / bw, (height - 48) / bh)
+    scale = min((width - 36) / bw, (height - 44) / bh)
     ox = (width - bw * scale) / 2.0
     oy = (height - bh * scale) / 2.0
 
@@ -198,8 +198,8 @@ def render_schematic_svg(
     model: ProjectModel,
     findings: list[Finding],
     *,
-    width: int = 860,
-    height: int = 440,
+    width: int = 820,
+    height: int = 500,
 ) -> str:
     """将原理图器件、引脚、导线与 AI 假连接故障靶心渲染为真实坐标 SVG。"""
     pts: list[tuple[float, float]] = []
@@ -227,10 +227,10 @@ def render_schematic_svg(
             "当前工程不含可绘制的原理图记录</text></svg>"
         )
 
-    bx0, by0, bx1, by1 = _compute_bounds(pts, pad_ratio=0.16, min_pad=45.0)
+    bx0, by0, bx1, by1 = _compute_bounds(pts, pad_ratio=0.11, min_pad=35.0)
     bw = bx1 - bx0
     bh = by1 - by0
-    scale = min((width - 48) / bw, (height - 48) / bh)
+    scale = min((width - 36) / bw, (height - 44) / bh)
     ox = (width - bw * scale) / 2.0
     oy = (height - bh * scale) / 2.0
 

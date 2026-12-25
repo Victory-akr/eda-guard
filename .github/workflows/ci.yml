@@ -1,0 +1,43 @@
+name: EDA-Guard CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  offline-gates-and-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install EDA-Guard with dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Rebuild deterministic .eprj3 fixtures and verify cleanliness
+        run: python scripts/build_fixtures.py
+
+      - name: Run full pytest suite (lossless parser, mutation tests, 3 cases, MCP, Gateway)
+        run: pytest -v
+
+      - name: Smoke-test CLI on all 3 cases
+        run: |
+          eda-guard verify cases/case1_555_typec_breather
+          eda-guard eco-diff cases/case2_esp32_eco_old cases/case2_esp32_eco_new_safe
+          eda-guard gateway-status

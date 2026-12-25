@@ -1,0 +1,203 @@
+{"type":"DOCHEAD"}||{"docType":"SYMBOL","client":"eda-guard-fixture-gen","uuid":"sym_CAP_2P","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"meta_CAP_2P"}||{"docType":2,"name":"CAP_2P","attributes":{}}|
+{"type":"CANVAS","ticket":2,"id":"cvs_CAP_2P"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"PIN","ticket":10,"id":"CAP_2P_p1"}||{"partId":"sym_CAP_2P","x":-20,"y":0,"dotX":-20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":11,"id":"CAP_2P_p1_PinNumber"}||{"parentId":"CAP_2P_p1","key":"Pin Number","value":"1"}|
+{"type":"ATTR","ticket":12,"id":"CAP_2P_p1_PinName"}||{"parentId":"CAP_2P_p1","key":"Pin Name","value":"1"}|
+{"type":"ATTR","ticket":13,"id":"CAP_2P_p1_PinType"}||{"parentId":"CAP_2P_p1","key":"Pin Type","value":"PASSIVE"}|
+{"type":"PIN","ticket":14,"id":"CAP_2P_p2"}||{"partId":"sym_CAP_2P","x":20,"y":0,"dotX":20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":15,"id":"CAP_2P_p2_PinNumber"}||{"parentId":"CAP_2P_p2","key":"Pin Number","value":"2"}|
+{"type":"ATTR","ticket":16,"id":"CAP_2P_p2_PinName"}||{"parentId":"CAP_2P_p2","key":"Pin Name","value":"2"}|
+{"type":"ATTR","ticket":17,"id":"CAP_2P_p2_PinType"}||{"parentId":"CAP_2P_p2","key":"Pin Type","value":"PASSIVE"}|
+{"type":"DOCHEAD"}||{"docType":"SYMBOL","client":"eda-guard-fixture-gen","uuid":"sym_CONN_4P","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"meta_CONN_4P"}||{"docType":2,"name":"CONN_4P","attributes":{}}|
+{"type":"CANVAS","ticket":2,"id":"cvs_CONN_4P"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"PIN","ticket":10,"id":"CONN_4P_p1"}||{"partId":"sym_CONN_4P","x":-30,"y":30,"dotX":-30,"dotY":30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":11,"id":"CONN_4P_p1_PinNumber"}||{"parentId":"CONN_4P_p1","key":"Pin Number","value":"1"}|
+{"type":"ATTR","ticket":12,"id":"CONN_4P_p1_PinName"}||{"parentId":"CONN_4P_p1","key":"Pin Name","value":"P1"}|
+{"type":"ATTR","ticket":13,"id":"CONN_4P_p1_PinType"}||{"parentId":"CONN_4P_p1","key":"Pin Type","value":"POWER"}|
+{"type":"PIN","ticket":14,"id":"CONN_4P_p2"}||{"partId":"sym_CONN_4P","x":-30,"y":10,"dotX":-30,"dotY":10,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":15,"id":"CONN_4P_p2_PinNumber"}||{"parentId":"CONN_4P_p2","key":"Pin Number","value":"2"}|
+{"type":"ATTR","ticket":16,"id":"CONN_4P_p2_PinName"}||{"parentId":"CONN_4P_p2","key":"Pin Name","value":"P2"}|
+{"type":"ATTR","ticket":17,"id":"CONN_4P_p2_PinType"}||{"parentId":"CONN_4P_p2","key":"Pin Type","value":"POWER"}|
+{"type":"PIN","ticket":18,"id":"CONN_4P_p3"}||{"partId":"sym_CONN_4P","x":-30,"y":-10,"dotX":-30,"dotY":-10,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":19,"id":"CONN_4P_p3_PinNumber"}||{"parentId":"CONN_4P_p3","key":"Pin Number","value":"3"}|
+{"type":"ATTR","ticket":20,"id":"CONN_4P_p3_PinName"}||{"parentId":"CONN_4P_p3","key":"Pin Name","value":"P3"}|
+{"type":"ATTR","ticket":21,"id":"CONN_4P_p3_PinType"}||{"parentId":"CONN_4P_p3","key":"Pin Type","value":"BIDIRECTIONAL"}|
+{"type":"PIN","ticket":22,"id":"CONN_4P_p4"}||{"partId":"sym_CONN_4P","x":-30,"y":-30,"dotX":-30,"dotY":-30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":23,"id":"CONN_4P_p4_PinNumber"}||{"parentId":"CONN_4P_p4","key":"Pin Number","value":"4"}|
+{"type":"ATTR","ticket":24,"id":"CONN_4P_p4_PinName"}||{"parentId":"CONN_4P_p4","key":"Pin Name","value":"P4"}|
+{"type":"ATTR","ticket":25,"id":"CONN_4P_p4_PinType"}||{"parentId":"CONN_4P_p4","key":"Pin Type","value":"BIDIRECTIONAL"}|
+{"type":"DOCHEAD"}||{"docType":"SYMBOL","client":"eda-guard-fixture-gen","uuid":"sym_LED_2P","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"meta_LED_2P"}||{"docType":2,"name":"LED_2P","attributes":{}}|
+{"type":"CANVAS","ticket":2,"id":"cvs_LED_2P"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"PIN","ticket":10,"id":"LED_2P_p1"}||{"partId":"sym_LED_2P","x":-20,"y":0,"dotX":-20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":11,"id":"LED_2P_p1_PinNumber"}||{"parentId":"LED_2P_p1","key":"Pin Number","value":"1"}|
+{"type":"ATTR","ticket":12,"id":"LED_2P_p1_PinName"}||{"parentId":"LED_2P_p1","key":"Pin Name","value":"A"}|
+{"type":"ATTR","ticket":13,"id":"LED_2P_p1_PinType"}||{"parentId":"LED_2P_p1","key":"Pin Type","value":"PASSIVE"}|
+{"type":"PIN","ticket":14,"id":"LED_2P_p2"}||{"partId":"sym_LED_2P","x":20,"y":0,"dotX":20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":15,"id":"LED_2P_p2_PinNumber"}||{"parentId":"LED_2P_p2","key":"Pin Number","value":"2"}|
+{"type":"ATTR","ticket":16,"id":"LED_2P_p2_PinName"}||{"parentId":"LED_2P_p2","key":"Pin Name","value":"K"}|
+{"type":"ATTR","ticket":17,"id":"LED_2P_p2_PinType"}||{"parentId":"LED_2P_p2","key":"Pin Type","value":"PASSIVE"}|
+{"type":"DOCHEAD"}||{"docType":"SYMBOL","client":"eda-guard-fixture-gen","uuid":"sym_NE555_8P","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"meta_NE555_8P"}||{"docType":2,"name":"NE555_8P","attributes":{}}|
+{"type":"CANVAS","ticket":2,"id":"cvs_NE555_8P"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"PIN","ticket":10,"id":"NE555_8P_p1"}||{"partId":"sym_NE555_8P","x":-40,"y":-30,"dotX":-40,"dotY":-30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":11,"id":"NE555_8P_p1_PinNumber"}||{"parentId":"NE555_8P_p1","key":"Pin Number","value":"1"}|
+{"type":"ATTR","ticket":12,"id":"NE555_8P_p1_PinName"}||{"parentId":"NE555_8P_p1","key":"Pin Name","value":"GND"}|
+{"type":"ATTR","ticket":13,"id":"NE555_8P_p1_PinType"}||{"parentId":"NE555_8P_p1","key":"Pin Type","value":"POWER"}|
+{"type":"PIN","ticket":14,"id":"NE555_8P_p2"}||{"partId":"sym_NE555_8P","x":-40,"y":10,"dotX":-40,"dotY":10,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":15,"id":"NE555_8P_p2_PinNumber"}||{"parentId":"NE555_8P_p2","key":"Pin Number","value":"2"}|
+{"type":"ATTR","ticket":16,"id":"NE555_8P_p2_PinName"}||{"parentId":"NE555_8P_p2","key":"Pin Name","value":"TRIG"}|
+{"type":"ATTR","ticket":17,"id":"NE555_8P_p2_PinType"}||{"parentId":"NE555_8P_p2","key":"Pin Type","value":"INPUT"}|
+{"type":"PIN","ticket":18,"id":"NE555_8P_p3"}||{"partId":"sym_NE555_8P","x":40,"y":10,"dotX":40,"dotY":10,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":19,"id":"NE555_8P_p3_PinNumber"}||{"parentId":"NE555_8P_p3","key":"Pin Number","value":"3"}|
+{"type":"ATTR","ticket":20,"id":"NE555_8P_p3_PinName"}||{"parentId":"NE555_8P_p3","key":"Pin Name","value":"OUT"}|
+{"type":"ATTR","ticket":21,"id":"NE555_8P_p3_PinType"}||{"parentId":"NE555_8P_p3","key":"Pin Type","value":"OUTPUT"}|
+{"type":"PIN","ticket":22,"id":"NE555_8P_p4"}||{"partId":"sym_NE555_8P","x":-40,"y":30,"dotX":-40,"dotY":30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":23,"id":"NE555_8P_p4_PinNumber"}||{"parentId":"NE555_8P_p4","key":"Pin Number","value":"4"}|
+{"type":"ATTR","ticket":24,"id":"NE555_8P_p4_PinName"}||{"parentId":"NE555_8P_p4","key":"Pin Name","value":"RESET"}|
+{"type":"ATTR","ticket":25,"id":"NE555_8P_p4_PinType"}||{"parentId":"NE555_8P_p4","key":"Pin Type","value":"INPUT"}|
+{"type":"PIN","ticket":26,"id":"NE555_8P_p5"}||{"partId":"sym_NE555_8P","x":40,"y":-30,"dotX":40,"dotY":-30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":27,"id":"NE555_8P_p5_PinNumber"}||{"parentId":"NE555_8P_p5","key":"Pin Number","value":"5"}|
+{"type":"ATTR","ticket":28,"id":"NE555_8P_p5_PinName"}||{"parentId":"NE555_8P_p5","key":"Pin Name","value":"CTRL"}|
+{"type":"ATTR","ticket":29,"id":"NE555_8P_p5_PinType"}||{"parentId":"NE555_8P_p5","key":"Pin Type","value":"PASSIVE"}|
+{"type":"PIN","ticket":30,"id":"NE555_8P_p6"}||{"partId":"sym_NE555_8P","x":-40,"y":-10,"dotX":-40,"dotY":-10,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":31,"id":"NE555_8P_p6_PinNumber"}||{"parentId":"NE555_8P_p6","key":"Pin Number","value":"6"}|
+{"type":"ATTR","ticket":32,"id":"NE555_8P_p6_PinName"}||{"parentId":"NE555_8P_p6","key":"Pin Name","value":"THRES"}|
+{"type":"ATTR","ticket":33,"id":"NE555_8P_p6_PinType"}||{"parentId":"NE555_8P_p6","key":"Pin Type","value":"INPUT"}|
+{"type":"PIN","ticket":34,"id":"NE555_8P_p7"}||{"partId":"sym_NE555_8P","x":40,"y":-10,"dotX":40,"dotY":-10,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":35,"id":"NE555_8P_p7_PinNumber"}||{"parentId":"NE555_8P_p7","key":"Pin Number","value":"7"}|
+{"type":"ATTR","ticket":36,"id":"NE555_8P_p7_PinName"}||{"parentId":"NE555_8P_p7","key":"Pin Name","value":"DISCH"}|
+{"type":"ATTR","ticket":37,"id":"NE555_8P_p7_PinType"}||{"parentId":"NE555_8P_p7","key":"Pin Type","value":"OUTPUT"}|
+{"type":"PIN","ticket":38,"id":"NE555_8P_p8"}||{"partId":"sym_NE555_8P","x":40,"y":30,"dotX":40,"dotY":30,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":39,"id":"NE555_8P_p8_PinNumber"}||{"parentId":"NE555_8P_p8","key":"Pin Number","value":"8"}|
+{"type":"ATTR","ticket":40,"id":"NE555_8P_p8_PinName"}||{"parentId":"NE555_8P_p8","key":"Pin Name","value":"VCC"}|
+{"type":"ATTR","ticket":41,"id":"NE555_8P_p8_PinType"}||{"parentId":"NE555_8P_p8","key":"Pin Type","value":"POWER"}|
+{"type":"DOCHEAD"}||{"docType":"SYMBOL","client":"eda-guard-fixture-gen","uuid":"sym_RES_2P","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"meta_RES_2P"}||{"docType":2,"name":"RES_2P","attributes":{}}|
+{"type":"CANVAS","ticket":2,"id":"cvs_RES_2P"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"PIN","ticket":10,"id":"RES_2P_p1"}||{"partId":"sym_RES_2P","x":-20,"y":0,"dotX":-20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":11,"id":"RES_2P_p1_PinNumber"}||{"parentId":"RES_2P_p1","key":"Pin Number","value":"1"}|
+{"type":"ATTR","ticket":12,"id":"RES_2P_p1_PinName"}||{"parentId":"RES_2P_p1","key":"Pin Name","value":"1"}|
+{"type":"ATTR","ticket":13,"id":"RES_2P_p1_PinType"}||{"parentId":"RES_2P_p1","key":"Pin Type","value":"PASSIVE"}|
+{"type":"PIN","ticket":14,"id":"RES_2P_p2"}||{"partId":"sym_RES_2P","x":20,"y":0,"dotX":20,"dotY":0,"length":10,"rotation":0,"display":true,"pinShape":"NONE"}|
+{"type":"ATTR","ticket":15,"id":"RES_2P_p2_PinNumber"}||{"parentId":"RES_2P_p2","key":"Pin Number","value":"2"}|
+{"type":"ATTR","ticket":16,"id":"RES_2P_p2_PinName"}||{"parentId":"RES_2P_p2","key":"Pin Name","value":"2"}|
+{"type":"ATTR","ticket":17,"id":"RES_2P_p2_PinType"}||{"parentId":"RES_2P_p2","key":"Pin Type","value":"PASSIVE"}|
+{"type":"DOCHEAD"}||{"docType":"SCH_PAGE","client":"eda-guard-fixture-gen","uuid":"sht_case1_555_typec_breather_p1","updateTime":1788000000000,"version":"1788000000000","editVersion":"2.3.0","user":{}}|
+{"type":"CANVAS","ticket":1,"id":"sch_canvas"}||{"unit":"mil","originX":0,"originY":0}|
+{"type":"COMPONENT","ticket":100,"id":"sch_c1_J1"}||{"partId":"sym_CONN_4P","symbolId":"sym_CONN_4P","x":140,"y":260,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":101,"id":"sch_c1_J1_Designator"}||{"parentId":"sch_c1_J1","key":"Designator","value":"J1"}|
+{"type":"ATTR","ticket":102,"id":"sch_c1_J1_Value"}||{"parentId":"sch_c1_J1","key":"Value","value":"USB-C-4P"}|
+{"type":"ATTR","ticket":103,"id":"sch_c1_J1_Footprint"}||{"parentId":"sch_c1_J1","key":"Footprint","value":"USB_C_PWR4"}|
+{"type":"WIRE","ticket":104,"id":"wg_J1_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":105,"id":"wl_J1_1"}||{"startX":110.0,"startY":290.0,"endX":80.0,"endY":290.0,"lineGroup":"wg_J1_1"}|
+{"type":"ATTR","ticket":106,"id":"wn_wg_J1_1"}||{"parentId":"wg_J1_1","key":"NET","value":"VBUS"}|
+{"type":"WIRE","ticket":107,"id":"wg_J1_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":108,"id":"wl_J1_2"}||{"startX":110.0,"startY":270.0,"endX":80.0,"endY":270.0,"lineGroup":"wg_J1_2"}|
+{"type":"ATTR","ticket":109,"id":"wn_wg_J1_2"}||{"parentId":"wg_J1_2","key":"NET","value":"VBUS"}|
+{"type":"WIRE","ticket":110,"id":"wg_J1_3"}||{"zIndex":10}|
+{"type":"LINE","ticket":111,"id":"wl_J1_3"}||{"startX":110.0,"startY":250.0,"endX":80.0,"endY":250.0,"lineGroup":"wg_J1_3"}|
+{"type":"ATTR","ticket":112,"id":"wn_wg_J1_3"}||{"parentId":"wg_J1_3","key":"NET","value":"GND"}|
+{"type":"WIRE","ticket":113,"id":"wg_J1_4"}||{"zIndex":10}|
+{"type":"LINE","ticket":114,"id":"wl_J1_4"}||{"startX":110.0,"startY":230.0,"endX":80.0,"endY":230.0,"lineGroup":"wg_J1_4"}|
+{"type":"ATTR","ticket":115,"id":"wn_wg_J1_4"}||{"parentId":"wg_J1_4","key":"NET","value":"GND"}|
+{"type":"COMPONENT","ticket":116,"id":"sch_c2_U1"}||{"partId":"sym_NE555_8P","symbolId":"sym_NE555_8P","x":360,"y":260,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":117,"id":"sch_c2_U1_Designator"}||{"parentId":"sch_c2_U1","key":"Designator","value":"U1"}|
+{"type":"ATTR","ticket":118,"id":"sch_c2_U1_Value"}||{"parentId":"sch_c2_U1","key":"Value","value":"NE555D"}|
+{"type":"ATTR","ticket":119,"id":"sch_c2_U1_Footprint"}||{"parentId":"sch_c2_U1","key":"Footprint","value":"SOIC-8"}|
+{"type":"WIRE","ticket":120,"id":"wg_U1_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":121,"id":"wl_U1_1"}||{"startX":320.0,"startY":230.0,"endX":290.0,"endY":230.0,"lineGroup":"wg_U1_1"}|
+{"type":"ATTR","ticket":122,"id":"wn_wg_U1_1"}||{"parentId":"wg_U1_1","key":"NET","value":"GND"}|
+{"type":"WIRE","ticket":123,"id":"wg_U1_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":124,"id":"wl_U1_2"}||{"startX":320.0,"startY":270.0,"endX":290.0,"endY":270.0,"lineGroup":"wg_U1_2"}|
+{"type":"ATTR","ticket":125,"id":"wn_wg_U1_2"}||{"parentId":"wg_U1_2","key":"NET","value":"TRIG_TH"}|
+{"type":"WIRE","ticket":126,"id":"wg_U1_3"}||{"zIndex":10}|
+{"type":"LINE","ticket":127,"id":"wl_U1_3"}||{"startX":400.0,"startY":270.0,"endX":430.0,"endY":270.0,"lineGroup":"wg_U1_3"}|
+{"type":"ATTR","ticket":128,"id":"wn_wg_U1_3"}||{"parentId":"wg_U1_3","key":"NET","value":"PWM_OUT"}|
+{"type":"WIRE","ticket":129,"id":"wg_U1_4"}||{"zIndex":10}|
+{"type":"LINE","ticket":130,"id":"wl_U1_4"}||{"startX":320.0,"startY":290.0,"endX":290.0,"endY":290.0,"lineGroup":"wg_U1_4"}|
+{"type":"ATTR","ticket":131,"id":"wn_wg_U1_4"}||{"parentId":"wg_U1_4","key":"NET","value":"VBUS"}|
+{"type":"WIRE","ticket":132,"id":"wg_U1_5"}||{"zIndex":10}|
+{"type":"LINE","ticket":133,"id":"wl_U1_5"}||{"startX":400.0,"startY":230.0,"endX":430.0,"endY":230.0,"lineGroup":"wg_U1_5"}|
+{"type":"ATTR","ticket":134,"id":"wn_wg_U1_5"}||{"parentId":"wg_U1_5","key":"NET","value":"CTRL_C"}|
+{"type":"WIRE","ticket":135,"id":"wg_U1_6"}||{"zIndex":10}|
+{"type":"LINE","ticket":136,"id":"wl_U1_6"}||{"startX":320.0,"startY":250.0,"endX":290.0,"endY":250.0,"lineGroup":"wg_U1_6"}|
+{"type":"ATTR","ticket":137,"id":"wn_wg_U1_6"}||{"parentId":"wg_U1_6","key":"NET","value":"TRIG_TH"}|
+{"type":"WIRE","ticket":138,"id":"wg_U1_7"}||{"zIndex":10}|
+{"type":"LINE","ticket":139,"id":"wl_U1_7"}||{"startX":400.0,"startY":250.0,"endX":430.0,"endY":250.0,"lineGroup":"wg_U1_7"}|
+{"type":"ATTR","ticket":140,"id":"wn_wg_U1_7"}||{"parentId":"wg_U1_7","key":"NET","value":"DISCH"}|
+{"type":"WIRE","ticket":141,"id":"wg_U1_8"}||{"zIndex":10}|
+{"type":"LINE","ticket":142,"id":"wl_U1_8"}||{"startX":400.0,"startY":290.0,"endX":430.0,"endY":290.0,"lineGroup":"wg_U1_8"}|
+{"type":"ATTR","ticket":143,"id":"wn_wg_U1_8"}||{"parentId":"wg_U1_8","key":"NET","value":"VBUS"}|
+{"type":"COMPONENT","ticket":144,"id":"sch_c3_C1"}||{"partId":"sym_CAP_2P","symbolId":"sym_CAP_2P","x":360,"y":400,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":145,"id":"sch_c3_C1_Designator"}||{"parentId":"sch_c3_C1","key":"Designator","value":"C1"}|
+{"type":"ATTR","ticket":146,"id":"sch_c3_C1_Value"}||{"parentId":"sch_c3_C1","key":"Value","value":"100nF"}|
+{"type":"ATTR","ticket":147,"id":"sch_c3_C1_Footprint"}||{"parentId":"sch_c3_C1","key":"Footprint","value":"C0603"}|
+{"type":"WIRE","ticket":148,"id":"wg_C1_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":149,"id":"wl_C1_1"}||{"startX":340.0,"startY":400.0,"endX":310.0,"endY":400.0,"lineGroup":"wg_C1_1"}|
+{"type":"ATTR","ticket":150,"id":"wn_wg_C1_1"}||{"parentId":"wg_C1_1","key":"NET","value":"VBUS"}|
+{"type":"WIRE","ticket":151,"id":"wg_C1_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":152,"id":"wl_C1_2"}||{"startX":380.0,"startY":400.0,"endX":410.0,"endY":400.0,"lineGroup":"wg_C1_2"}|
+{"type":"ATTR","ticket":153,"id":"wn_wg_C1_2"}||{"parentId":"wg_C1_2","key":"NET","value":"GND"}|
+{"type":"COMPONENT","ticket":154,"id":"sch_c4_C2"}||{"partId":"sym_CAP_2P","symbolId":"sym_CAP_2P","x":220,"y":120,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":155,"id":"sch_c4_C2_Designator"}||{"parentId":"sch_c4_C2","key":"Designator","value":"C2"}|
+{"type":"ATTR","ticket":156,"id":"sch_c4_C2_Value"}||{"parentId":"sch_c4_C2","key":"Value","value":"10uF"}|
+{"type":"ATTR","ticket":157,"id":"sch_c4_C2_Footprint"}||{"parentId":"sch_c4_C2","key":"Footprint","value":"C0603"}|
+{"type":"WIRE","ticket":158,"id":"wg_C2_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":159,"id":"wl_C2_1"}||{"startX":200.0,"startY":120.0,"endX":170.0,"endY":120.0,"lineGroup":"wg_C2_1"}|
+{"type":"ATTR","ticket":160,"id":"wn_wg_C2_1"}||{"parentId":"wg_C2_1","key":"NET","value":"TRIG_TH"}|
+{"type":"WIRE","ticket":161,"id":"wg_C2_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":162,"id":"wl_C2_2"}||{"startX":240.0,"startY":120.0,"endX":270.0,"endY":120.0,"lineGroup":"wg_C2_2"}|
+{"type":"ATTR","ticket":163,"id":"wn_wg_C2_2"}||{"parentId":"wg_C2_2","key":"NET","value":"GND"}|
+{"type":"COMPONENT","ticket":164,"id":"sch_c5_C3"}||{"partId":"sym_CAP_2P","symbolId":"sym_CAP_2P","x":500,"y":120,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":165,"id":"sch_c5_C3_Designator"}||{"parentId":"sch_c5_C3","key":"Designator","value":"C3"}|
+{"type":"ATTR","ticket":166,"id":"sch_c5_C3_Value"}||{"parentId":"sch_c5_C3","key":"Value","value":"10nF"}|
+{"type":"ATTR","ticket":167,"id":"sch_c5_C3_Footprint"}||{"parentId":"sch_c5_C3","key":"Footprint","value":"C0603"}|
+{"type":"WIRE","ticket":168,"id":"wg_C3_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":169,"id":"wl_C3_1"}||{"startX":480.0,"startY":120.0,"endX":450.0,"endY":120.0,"lineGroup":"wg_C3_1"}|
+{"type":"ATTR","ticket":170,"id":"wn_wg_C3_1"}||{"parentId":"wg_C3_1","key":"NET","value":"CTRL_C"}|
+{"type":"WIRE","ticket":171,"id":"wg_C3_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":172,"id":"wl_C3_2"}||{"startX":520.0,"startY":120.0,"endX":550.0,"endY":120.0,"lineGroup":"wg_C3_2"}|
+{"type":"ATTR","ticket":173,"id":"wn_wg_C3_2"}||{"parentId":"wg_C3_2","key":"NET","value":"GND"}|
+{"type":"COMPONENT","ticket":174,"id":"sch_c6_R1"}||{"partId":"sym_RES_2P","symbolId":"sym_RES_2P","x":540,"y":340,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":175,"id":"sch_c6_R1_Designator"}||{"parentId":"sch_c6_R1","key":"Designator","value":"R1"}|
+{"type":"ATTR","ticket":176,"id":"sch_c6_R1_Value"}||{"parentId":"sch_c6_R1","key":"Value","value":"10k"}|
+{"type":"ATTR","ticket":177,"id":"sch_c6_R1_Footprint"}||{"parentId":"sch_c6_R1","key":"Footprint","value":"R0603"}|
+{"type":"WIRE","ticket":178,"id":"wg_R1_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":179,"id":"wl_R1_1"}||{"startX":520.0,"startY":340.0,"endX":490.0,"endY":340.0,"lineGroup":"wg_R1_1"}|
+{"type":"ATTR","ticket":180,"id":"wn_wg_R1_1"}||{"parentId":"wg_R1_1","key":"NET","value":"VBUS"}|
+{"type":"WIRE","ticket":181,"id":"wg_R1_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":182,"id":"wl_R1_2"}||{"startX":560.0,"startY":340.0,"endX":590.0,"endY":340.0,"lineGroup":"wg_R1_2"}|
+{"type":"ATTR","ticket":183,"id":"wn_wg_R1_2"}||{"parentId":"wg_R1_2","key":"NET","value":"DISCH"}|
+{"type":"COMPONENT","ticket":184,"id":"sch_c7_R2"}||{"partId":"sym_RES_2P","symbolId":"sym_RES_2P","x":540,"y":240,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":185,"id":"sch_c7_R2_Designator"}||{"parentId":"sch_c7_R2","key":"Designator","value":"R2"}|
+{"type":"ATTR","ticket":186,"id":"sch_c7_R2_Value"}||{"parentId":"sch_c7_R2","key":"Value","value":"47k"}|
+{"type":"ATTR","ticket":187,"id":"sch_c7_R2_Footprint"}||{"parentId":"sch_c7_R2","key":"Footprint","value":"R0603"}|
+{"type":"WIRE","ticket":188,"id":"wg_R2_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":189,"id":"wl_R2_1"}||{"startX":520.0,"startY":240.0,"endX":490.0,"endY":240.0,"lineGroup":"wg_R2_1"}|
+{"type":"ATTR","ticket":190,"id":"wn_wg_R2_1"}||{"parentId":"wg_R2_1","key":"NET","value":"DISCH"}|
+{"type":"WIRE","ticket":191,"id":"wg_R2_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":192,"id":"wl_R2_2"}||{"startX":560.0,"startY":240.0,"endX":590.0,"endY":240.0,"lineGroup":"wg_R2_2"}|
+{"type":"ATTR","ticket":193,"id":"wn_wg_R2_2"}||{"parentId":"wg_R2_2","key":"NET","value":"TRIG_TH"}|
+{"type":"COMPONENT","ticket":194,"id":"sch_c8_R3"}||{"partId":"sym_RES_2P","symbolId":"sym_RES_2P","x":700,"y":260,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":195,"id":"sch_c8_R3_Designator"}||{"parentId":"sch_c8_R3","key":"Designator","value":"R3"}|
+{"type":"ATTR","ticket":196,"id":"sch_c8_R3_Value"}||{"parentId":"sch_c8_R3","key":"Value","value":"1k"}|
+{"type":"ATTR","ticket":197,"id":"sch_c8_R3_Footprint"}||{"parentId":"sch_c8_R3","key":"Footprint","value":"R0603"}|
+{"type":"WIRE","ticket":198,"id":"wg_R3_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":199,"id":"wl_R3_1"}||{"startX":680.0,"startY":260.0,"endX":650.0,"endY":260.0,"lineGroup":"wg_R3_1"}|
+{"type":"ATTR","ticket":200,"id":"wn_wg_R3_1"}||{"parentId":"wg_R3_1","key":"NET","value":"PWM_OUT"}|
+{"type":"WIRE","ticket":201,"id":"wg_R3_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":202,"id":"wl_R3_2"}||{"startX":720.0,"startY":260.0,"endX":750.0,"endY":260.0,"lineGroup":"wg_R3_2"}|
+{"type":"ATTR","ticket":203,"id":"wn_wg_R3_2"}||{"parentId":"wg_R3_2","key":"NET","value":"LED_A"}|
+{"type":"COMPONENT","ticket":204,"id":"sch_c9_LED1"}||{"partId":"sym_LED_2P","symbolId":"sym_LED_2P","x":840,"y":260,"rotation":0.0,"isMirror":false,"zIndex":2}|
+{"type":"ATTR","ticket":205,"id":"sch_c9_LED1_Designator"}||{"parentId":"sch_c9_LED1","key":"Designator","value":"LED1"}|
+{"type":"ATTR","ticket":206,"id":"sch_c9_LED1_Value"}||{"parentId":"sch_c9_LED1","key":"Value","value":"LED_GREEN"}|
+{"type":"ATTR","ticket":207,"id":"sch_c9_LED1_Footprint"}||{"parentId":"sch_c9_LED1","key":"Footprint","value":"LED0603"}|
+{"type":"WIRE","ticket":208,"id":"wg_LED1_1"}||{"zIndex":10}|
+{"type":"LINE","ticket":209,"id":"wl_LED1_1"}||{"startX":820.0,"startY":260.0,"endX":790.0,"endY":260.0,"lineGroup":"wg_LED1_1"}|
+{"type":"ATTR","ticket":210,"id":"wn_wg_LED1_1"}||{"parentId":"wg_LED1_1","key":"NET","value":"LED_A"}|
+{"type":"WIRE","ticket":211,"id":"wg_LED1_2"}||{"zIndex":10}|
+{"type":"LINE","ticket":212,"id":"wl_LED1_2"}||{"startX":860.0,"startY":260.0,"endX":890.0,"endY":260.0,"lineGroup":"wg_LED1_2"}|
+{"type":"ATTR","ticket":213,"id":"wn_wg_LED1_2"}||{"parentId":"wg_LED1_2","key":"NET","value":"GND"}|
