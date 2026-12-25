@@ -1,0 +1,866 @@
+{
+  "project_path": "C:\\Users\\FYQ\\orca\\projects\\赛事\\嘉立创EDA-AI生态热身赛\\eda-guard\\artifacts_tmp\\case3_run",
+  "dry_run": false,
+  "rolled_back": false,
+  "before_summary": {
+    "overall_status": "FAIL",
+    "release_verdict": "BLOCKED",
+    "total_findings": 8,
+    "bundle_sha256": "f33c8fa9b282b7ccb7dcf2e9a89ea2776819ed81f96efd8099d25b33a7f00abd"
+  },
+  "after_summary": {
+    "overall_status": "CONDITIONAL",
+    "release_verdict": "NOT_AUTHORIZED_FOR_FABRICATION",
+    "total_findings": 0,
+    "bundle_sha256": "4577b2b8cbdb0c3c6ec801ca4962ea6a11939104a2180ab7331d4c203192c1ff"
+  },
+  "diagnosis": {
+    "provider": "deterministic",
+    "model": "deterministic-rule-reasoner-v1",
+    "live_call": false,
+    "executive_summary": "在 case3_stm32_fault_injection 中共检出 8 项问题（BLOCKER=5，HIGH=2，可自动无损补丁修复=5）。建议先生成回滚快照执行安全补丁，再进行 L1-L4 全量复验，并最终在嘉立创 EDA 桌面端完成实时 DRC/覆铜签核。",
+    "root_causes": [
+      {
+        "rule_id": "L1-REF-001",
+        "gate": "L1",
+        "severity": "BLOCKER",
+        "target": "pcb/PCB1.epcb2",
+        "cause": "pcb/PCB1.epcb2:70 的 PAD_NET([\"PAD_NET\",\"ghost_comp_99\",\"1\",\"e1\"]) 引用了不存在的 componentId='ghost_comp_99'。",
+        "auto_fixable": true
+      },
+      {
+        "rule_id": "L2-PIN-NEARMISS",
+        "gate": "L2",
+        "severity": "BLOCKER",
+        "target": "R1 / Pin 2 / NRST",
+        "cause": "器件 R1 引脚 2(2) 位于 (200.0, 180.0)，未命中任何导线端点，但距离网络 'NRST' 导线 wl_R1_2 仅 4.0 单位（40.0 mil），属于典型的视觉靠近但电气开路。",
+        "auto_fixable": true
+      },
+      {
+        "rule_id": "L2-NET-SINGLE",
+        "gate": "L2",
+        "severity": "HIGH",
+        "target": "U1 / Pin 3 / NRST",
+        "cause": "网络 'NRST' 在原理图中仅连接到 U1.3，没有对端负载或驱动，常见于 AI 拼错网络标签名（如 TX/TXD 不一致）或漏画对端连线。",
+        "auto_fixable": false
+      },
+      {
+        "rule_id": "L3-NET-MISMATCH",
+        "gate": "L3",
+        "severity": "BLOCKER",
+        "target": "J1 / Pin 3 / SWDIO",
+        "cause": "器件 J1 第 3 脚(P3) 在原理图连接到网络 'SWDIO'，但 PCB 焊盘 PAD_NET 绑定为 'SWCLK'。",
+        "auto_fixable": true
+      },
+      {
+        "rule_id": "L3-NET-MISMATCH",
+        "gate": "L3",
+        "severity": "BLOCKER",
+        "target": "R1 / Pin 2 / NRST",
+        "cause": "器件 R1 第 2 脚(2) 在原理图连接到网络 '<OPEN>'，但 PCB 焊盘 PAD_NET 绑定为 'NRST'。",
+        "auto_fixable": false
+      },
+      {
+        "rule_id": "L4-OUTLINE-OOB",
+        "gate": "L4",
+        "severity": "BLOCKER",
+        "target": "U2",
+        "cause": "器件 U2（封装 DFN-4）坐标或焊盘超出板框 [0.0, 0.0]–[1600.0, 1000.0] mil，越界点: [('center', 1760.0, 440.0), ('pad:1', 1715.0, 470.0), ('pad:2', 1715.0, 410.0), ('pad:3', 1805.0, 470.0)]。",
+        "auto_fixable": true
+      },
+      {
+        "rule_id": "L4-PWR-WIDTH",
+        "gate": "L4",
+        "severity": "HIGH",
+        "target": "3V3",
+        "cause": "网络 '3V3' 的走线 trk_1_3V3（Layer 1）宽度为 6.0 mil，低于电源载流安全基线 15.0 mil，存在压降与温升风险。",
+        "auto_fixable": true
+      },
+      {
+        "rule_id": "L4-DECAP-FAR",
+        "gate": "L4",
+        "severity": "MEDIUM",
+        "target": "C2 / 3V3",
+        "cause": "供电轨 3V3 上距 U2 最近的去耦电容 C2 间距为 315.16 mil （约 8.0 mm，建议 ≤ 300.0 mil）。",
+        "auto_fixable": false
+      }
+    ],
+    "recommended_steps": [
+      "[L1-REF-001] 移除指向已删除器件的幽灵 PAD_NET 记录。",
+      "[L2-PIN-NEARMISS] 将导线 wl_R1_2 的近邻端点精确吸附至 (200.0, 180.0)。",
+      "[L2-NET-SINGLE] 核对网络名 'NRST' 拼写或确认是否应连接对端引脚（若确认空置请标为 NC）。",
+      "[L3-NET-MISMATCH] 将 PCB 焊盘 J1.3 的 PAD_NET 同步更新为原理图规范网络 'SWDIO'。",
+      "[L3-NET-MISMATCH] 将 PCB 焊盘 R1.2 的 PAD_NET 同步更新为原理图规范网络 ''。",
+      "[L4-OUTLINE-OOB] 将器件 U2 移回板框安全区域内（例如 (1540.0, 440.0) mil）并复核走线。",
+      "[L4-PWR-WIDTH] 将电源走线 trk_1_3V3 宽度加宽至 20.0 mil。",
+      "[L4-DECAP-FAR] 将去耦电容 C2 贴近 U2 的 3V3 电源焊盘摆放以降低电源环路电感。"
+    ],
+    "hallucination_warnings": []
+  },
+  "patch_result": {
+    "snapshot_dir": "C:\\Users\\FYQ\\orca\\projects\\赛事\\嘉立创EDA-AI生态热身赛\\eda-guard\\artifacts_tmp\\case3_run\\.eda_guard_snapshots\\20261225T145110Z_autofix",
+    "applied_count": 5,
+    "modified_files": [
+      "pcb/PCB1.epcb2",
+      "sch/Schematic1/P1.esch2"
+    ],
+    "before_hashes": {
+      "case3_stm32_fault_injection.eprj3": "084bcca0ec04b1755a9e52d5b7f0151569392f24bd995ad82b0b11629a56b6b3",
+      "pcb/PCB1.epcb2": "457d189d7a6d68790ff7446b491a5618fe915e0ddefb37306a9faa199e155a6b",
+      "sch/Schematic1/P1.esch2": "c8b379dbbc04231e0c706d1c82839e03a791773aebf438431f79ac213c6a9329",
+      "sch/Schematic1/Schematic1.ecfg": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    "after_hashes": {
+      "case3_stm32_fault_injection.eprj3": "084bcca0ec04b1755a9e52d5b7f0151569392f24bd995ad82b0b11629a56b6b3",
+      "pcb/PCB1.epcb2": "c16c8428013e0502b1f105b7c817e4451723f905d30c34f411c1ba3e0b861de4",
+      "sch/Schematic1/P1.esch2": "4c6dd0f7a39b3a0534274228bda1e08b499e78049cf8d7656c3f32773fd08752",
+      "sch/Schematic1/Schematic1.ecfg": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    "applied_ops": [
+      {
+        "op_id": "PATCH-001",
+        "description": "[L1-REF-001] 移除悬空幽灵 PAD_NET 记录 [\"PAD_NET\",\"ghost_comp_99\",\"1\",\"e1\"]",
+        "target_file": "pcb/PCB1.epcb2",
+        "record_id": "[\"PAD_NET\",\"ghost_comp_99\",\"1\",\"e1\"]",
+        "action": "remove_record",
+        "changes": {},
+        "applied": true,
+        "before_snapshot": "{\"type\":\"PAD_NET\",\"ticket\":229,\"id\":\"[\\\"PAD_NET\\\",\\\"ghost_comp_99\\\",\\\"1\\\",\\\"e1\\\"]\"}||{\"partitionId\":\"\",\"padNet\":\"3V3\",\"attrsMap\":{}}|",
+        "after_snapshot": null
+      },
+      {
+        "op_id": "PATCH-002",
+        "description": "[L2-PIN-NEARMISS] 吸附导线 wl_R1_2 端点至 R1.2 坐标 (200.0, 180.0)",
+        "target_file": "sch/Schematic1/P1.esch2",
+        "record_id": "wl_R1_2",
+        "action": "update_body_fields",
+        "changes": {
+          "startX": 200.0,
+          "startY": 180.0
+        },
+        "applied": true,
+        "before_snapshot": {
+          "startX": 204.0,
+          "startY": 180.0
+        },
+        "after_snapshot": {
+          "startX": 200.0,
+          "startY": 180.0
+        }
+      },
+      {
+        "op_id": "PATCH-003",
+        "description": "[L3-NET-MISMATCH] 同步 J1.3 的 PCB PAD_NET 从 'SWCLK' 修正为 'SWDIO'",
+        "target_file": "pcb/PCB1.epcb2",
+        "record_id": "[\"PAD_NET\",\"pcb_c4_J1\",\"3\",\"HDR_1X4_e3\"]",
+        "action": "update_body_fields",
+        "changes": {
+          "padNet": "SWDIO"
+        },
+        "applied": true,
+        "before_snapshot": {
+          "padNet": "SWCLK"
+        },
+        "after_snapshot": {
+          "padNet": "SWDIO"
+        }
+      },
+      {
+        "op_id": "PATCH-004",
+        "description": "[L4-OUTLINE-OOB] 将越界器件 U2 移回板框安全坐标 (1540.0, 440.0) mil",
+        "target_file": "pcb/PCB1.epcb2",
+        "record_id": "pcb_c5_U2",
+        "action": "update_body_fields",
+        "changes": {
+          "x": 1540.0,
+          "y": 440.0
+        },
+        "applied": true,
+        "before_snapshot": {
+          "x": 1760,
+          "y": 440
+        },
+        "after_snapshot": {
+          "x": 1540.0,
+          "y": 440.0
+        }
+      },
+      {
+        "op_id": "PATCH-005",
+        "description": "[L4-PWR-WIDTH] 将电源走线 trk_1_3V3(3V3) 线宽从 6.0 mil 加宽至 20.0 mil",
+        "target_file": "pcb/PCB1.epcb2",
+        "record_id": "trk_1_3V3",
+        "action": "update_body_fields",
+        "changes": {
+          "width": 20.0
+        },
+        "applied": true,
+        "before_snapshot": {
+          "width": 6.0
+        },
+        "after_snapshot": {
+          "width": 20.0
+        }
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp_utc": "2026-12-25T14:51:09Z",
+      "stage": "1_INSPECT",
+      "detail": "无损解析工程 case3_stm32_fault_injection（2 容器，4 文件）",
+      "meta": {
+        "file_count": 4
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T14:51:10Z",
+      "stage": "2_GATE_VERIFY_BEFORE",
+      "detail": "初检完成：状态=FAIL，共检出 8 项问题",
+      "meta": {
+        "findings": 8,
+        "bundle_sha256": "f33c8fa9b282b7ccb7dcf2e9a89ea2776819ed81f96efd8099d25b33a7f00abd"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T14:51:10Z",
+      "stage": "3_ROOT_CAUSE_EXPLAIN",
+      "detail": "根因分析完成（provider=deterministic, model=deterministic-rule-reasoner-v1, live_call=False）",
+      "meta": {
+        "root_cause_count": 8,
+        "warnings": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T14:51:10Z",
+      "stage": "4_SAFE_PATCH_PLAN",
+      "detail": "编译 5 条确定性无损原子补丁操作",
+      "meta": {
+        "planned_ops": [
+          "[L1-REF-001] 移除悬空幽灵 PAD_NET 记录 [\"PAD_NET\",\"ghost_comp_99\",\"1\",\"e1\"]",
+          "[L2-PIN-NEARMISS] 吸附导线 wl_R1_2 端点至 R1.2 坐标 (200.0, 180.0)",
+          "[L3-NET-MISMATCH] 同步 J1.3 的 PCB PAD_NET 从 'SWCLK' 修正为 'SWDIO'",
+          "[L4-OUTLINE-OOB] 将越界器件 U2 移回板框安全坐标 (1540.0, 440.0) mil",
+          "[L4-PWR-WIDTH] 将电源走线 trk_1_3V3(3V3) 线宽从 6.0 mil 加宽至 20.0 mil"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T14:51:10Z",
+      "stage": "5_SNAPSHOT_AND_APPLY",
+      "detail": "已建快照 C:\\Users\\FYQ\\orca\\projects\\赛事\\嘉立创EDA-AI生态热身赛\\eda-guard\\artifacts_tmp\\case3_run\\.eda_guard_snapshots\\20261225T145110Z_autofix 并落盘 2 个容器文件",
+      "meta": {
+        "snapshot_dir": "C:\\Users\\FYQ\\orca\\projects\\赛事\\嘉立创EDA-AI生态热身赛\\eda-guard\\artifacts_tmp\\case3_run\\.eda_guard_snapshots\\20261225T145110Z_autofix",
+        "modified_files": [
+          "pcb/PCB1.epcb2",
+          "sch/Schematic1/P1.esch2"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T14:51:11Z",
+      "stage": "6_REVERIFY",
+      "detail": "磁盘重载复验完成：状态 FAIL → CONDITIONAL，问题数 8 → 0",
+      "meta": {
+        "after_bundle_sha256": "4577b2b8cbdb0c3c6ec801ca4962ea6a11939104a2180ab7331d4c203192c1ff"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T14:51:11Z",
+      "stage": "7_SIGNED_EVIDENCE_BUNDLE",
+      "detail": "签发防篡改证据包 SHA-256=21601ec631f607d6...",
+      "meta": {}
+    }
+  ],
+  "before_report": {
+    "tool_version": "eda-guard/0.1.0",
+    "timestamp_utc": "2026-12-25T14:51:10Z",
+    "project_name": "case3_stm32_fault_injection",
+    "project_path": "C:\\Users\\FYQ\\orca\\projects\\赛事\\嘉立创EDA-AI生态热身赛\\eda-guard\\artifacts_tmp\\case3_run",
+    "overall_status": "FAIL",
+    "release_verdict": "BLOCKED",
+    "summary": "门禁阻断（L1, L2, L3, L4 未通过）：共发现 8 项问题，禁止进入下一阶段或投板。",
+    "project_stats": {
+      "source_kind": "eprj3_dir",
+      "schematics": 1,
+      "pcbs": 1,
+      "sch_components": 7,
+      "pcb_components": 7,
+      "sch_nets": 7,
+      "pcb_nets": 7,
+      "pcb_tracks": 4,
+      "board_size_mil": [
+        1600.0,
+        1000.0
+      ]
+    },
+    "gates": [
+      {
+        "gate_id": "L1",
+        "name": "结构与引用完整性门禁",
+        "status": "FAIL",
+        "summary": "结构与引用完整性检出 1 项异常（含悬空引用或容器结构损坏）。",
+        "finding_count": 1,
+        "blocker_count": 1,
+        "high_count": 0,
+        "findings": [
+          {
+            "rule_id": "L1-REF-001",
+            "gate": "L1",
+            "severity": "BLOCKER",
+            "title": "悬空引用：PAD_NET.componentId 指向不存在对象",
+            "message": "pcb/PCB1.epcb2:70 的 PAD_NET([\"PAD_NET\",\"ghost_comp_99\",\"1\",\"e1\"]) 引用了不存在的 componentId='ghost_comp_99'。",
+            "location": {
+              "file": "pcb/PCB1.epcb2",
+              "doc_type": "PCB",
+              "record_type": "PAD_NET",
+              "record_id": "[\"PAD_NET\",\"ghost_comp_99\",\"1\",\"e1\"]",
+              "line_no": 70
+            },
+            "evidence": {
+              "file": "pcb/PCB1.epcb2",
+              "doc_type": "PCB",
+              "record_type": "PAD_NET",
+              "record_id": "[\"PAD_NET\",\"ghost_comp_99\",\"1\",\"e1\"]",
+              "line_no": 70,
+              "target_field": "componentId",
+              "missing_id": "ghost_comp_99"
+            },
+            "suggestion": "移除指向已删除器件的幽灵 PAD_NET 记录。",
+            "auto_fixable": true,
+            "fix_action": "remove_dangling_pad_net"
+          }
+        ],
+        "metrics": {
+          "containers": 2,
+          "document_blocks": 12,
+          "total_records": 257,
+          "dangling_references": 1,
+          "tracked_files": 4
+        },
+        "limitations": [],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L2",
+        "name": "原理图防幻觉 ERC 门禁",
+        "status": "FAIL",
+        "summary": "原理图防幻觉 ERC 拦截 2 项电气隐患（含坐标偏离假连接、短路或单端悬空）。",
+        "finding_count": 2,
+        "blocker_count": 1,
+        "high_count": 1,
+        "findings": [
+          {
+            "rule_id": "L2-PIN-NEARMISS",
+            "gate": "L2",
+            "severity": "BLOCKER",
+            "title": "疑似 AI 视觉假连接：R1.2 (2) 距导线偏离 4.0 (10mil)",
+            "message": "器件 R1 引脚 2(2) 位于 (200.0, 180.0)，未命中任何导线端点，但距离网络 'NRST' 导线 wl_R1_2 仅 4.0 单位（40.0 mil），属于典型的视觉靠近但电气开路。",
+            "location": {
+              "file": "sch/Schematic1/P1.esch2",
+              "doc_type": "SCH_PAGE",
+              "record_type": "LINE",
+              "record_id": "wl_R1_2",
+              "designator": "R1",
+              "net": "NRST",
+              "pin": "2",
+              "x": 200.0,
+              "y": 180.0
+            },
+            "evidence": {
+              "wire_id": "wl_R1_2",
+              "wire_net": "NRST",
+              "pin_coord": [
+                200.0,
+                180.0
+              ],
+              "offset_10mil": 4.0
+            },
+            "suggestion": "将导线 wl_R1_2 的近邻端点精确吸附至 (200.0, 180.0)。",
+            "auto_fixable": true,
+            "fix_action": "snap_sch_wire_endpoint_to_pin"
+          },
+          {
+            "rule_id": "L2-NET-SINGLE",
+            "gate": "L2",
+            "severity": "HIGH",
+            "title": "单端悬空网络：NRST 仅连接 1 个引脚 (U1.3)",
+            "message": "网络 'NRST' 在原理图中仅连接到 U1.3，没有对端负载或驱动，常见于 AI 拼错网络标签名（如 TX/TXD 不一致）或漏画对端连线。",
+            "location": {
+              "file": "sch/Schematic1/P1.esch2",
+              "doc_type": "SCH_PAGE",
+              "designator": "U1",
+              "net": "NRST",
+              "pin": "3",
+              "x": 340.0,
+              "y": 280.0
+            },
+            "evidence": {
+              "net": "NRST",
+              "member": [
+                "U1",
+                "3"
+              ]
+            },
+            "suggestion": "核对网络名 'NRST' 拼写或确认是否应连接对端引脚（若确认空置请标为 NC）。",
+            "auto_fixable": false,
+            "fix_action": ""
+          }
+        ],
+        "metrics": {
+          "sch_components": 7,
+          "total_pins": 22,
+          "connected_pins": 21,
+          "sch_nets": 7,
+          "wire_segments": 22
+        },
+        "limitations": [
+          "离线 ERC 基于 .esch2 引脚坐标与导线端点拓扑推导，不包含 SPICE 瞬态/热仿真与芯片数据手册电气参数核对。"
+        ],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L3",
+        "name": "原理图 ↔ PCB 跨文档对账门禁",
+        "status": "FAIL",
+        "summary": "跨文档对账检出 2 项不一致（BOM 差异或 PAD_NET 网络漂移）。",
+        "finding_count": 2,
+        "blocker_count": 2,
+        "high_count": 0,
+        "findings": [
+          {
+            "rule_id": "L3-NET-MISMATCH",
+            "gate": "L3",
+            "severity": "BLOCKER",
+            "title": "原理图与 PCB 网络不一致：J1.3（SCH=SWDIO vs PCB=SWCLK）",
+            "message": "器件 J1 第 3 脚(P3) 在原理图连接到网络 'SWDIO'，但 PCB 焊盘 PAD_NET 绑定为 'SWCLK'。",
+            "location": {
+              "file": "pcb/PCB1.epcb2",
+              "doc_type": "PCB",
+              "record_type": "PAD_NET",
+              "record_id": "[\"PAD_NET\",\"pcb_c4_J1\",\"3\",\"HDR_1X4_e3\"]",
+              "line_no": 57,
+              "designator": "J1",
+              "net": "SWDIO",
+              "pin": "3",
+              "x": 1210.0,
+              "y": 740.0
+            },
+            "evidence": {
+              "component_id": "pcb_c4_J1",
+              "pad_num": "3",
+              "pad_element_id": "HDR_1X4_e3",
+              "pad_net_record_id": "[\"PAD_NET\",\"pcb_c4_J1\",\"3\",\"HDR_1X4_e3\"]",
+              "expected_net": "SWDIO",
+              "actual_net": "SWCLK"
+            },
+            "suggestion": "将 PCB 焊盘 J1.3 的 PAD_NET 同步更新为原理图规范网络 'SWDIO'。",
+            "auto_fixable": true,
+            "fix_action": "sync_pcb_pad_net_from_sch"
+          },
+          {
+            "rule_id": "L3-NET-MISMATCH",
+            "gate": "L3",
+            "severity": "BLOCKER",
+            "title": "原理图与 PCB 网络不一致：R1.2（SCH=<OPEN> vs PCB=NRST）",
+            "message": "器件 R1 第 2 脚(2) 在原理图连接到网络 '<OPEN>'，但 PCB 焊盘 PAD_NET 绑定为 'NRST'。",
+            "location": {
+              "file": "pcb/PCB1.epcb2",
+              "doc_type": "PCB",
+              "record_type": "PAD_NET",
+              "record_id": "[\"PAD_NET\",\"pcb_c3_R1\",\"2\",\"R0603_e2\"]",
+              "line_no": 53,
+              "designator": "R1",
+              "net": "NRST",
+              "pin": "2",
+              "x": 450.0,
+              "y": 400.0
+            },
+            "evidence": {
+              "component_id": "pcb_c3_R1",
+              "pad_num": "2",
+              "pad_element_id": "R0603_e2",
+              "pad_net_record_id": "[\"PAD_NET\",\"pcb_c3_R1\",\"2\",\"R0603_e2\"]",
+              "expected_net": "",
+              "actual_net": "NRST"
+            },
+            "suggestion": "将 PCB 焊盘 R1.2 的 PAD_NET 同步更新为原理图规范网络 ''。",
+            "auto_fixable": false,
+            "fix_action": ""
+          }
+        ],
+        "metrics": {
+          "sch_components": 7,
+          "pcb_components": 7,
+          "checked_pins": 22,
+          "matched_pins": 20
+        },
+        "limitations": [],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L4",
+        "name": "PCB 简化几何与可制造基础门禁",
+        "status": "FAIL",
+        "summary": "PCB 简化几何门禁检出 3 项隐患（板框越界 / 电源细线 / 孤线 / 去耦风险）。",
+        "finding_count": 3,
+        "blocker_count": 1,
+        "high_count": 1,
+        "findings": [
+          {
+            "rule_id": "L4-OUTLINE-OOB",
+            "gate": "L4",
+            "severity": "BLOCKER",
+            "title": "PCB 器件/焊盘超出板框：U2 位于 (1760.0, 440.0)",
+            "message": "器件 U2（封装 DFN-4）坐标或焊盘超出板框 [0.0, 0.0]–[1600.0, 1000.0] mil，越界点: [('center', 1760.0, 440.0), ('pad:1', 1715.0, 470.0), ('pad:2', 1715.0, 410.0), ('pad:3', 1805.0, 470.0)]。",
+            "location": {
+              "file": "pcb/PCB1.epcb2",
+              "doc_type": "PCB",
+              "record_type": "COMPONENT",
+              "record_id": "pcb_c5_U2",
+              "line_no": 59,
+              "designator": "U2",
+              "x": 1760.0,
+              "y": 440.0,
+              "layer": 1
+            },
+            "evidence": {
+              "component_id": "pcb_c5_U2",
+              "current_xy": [
+                1760.0,
+                440.0
+              ],
+              "board_bbox": [
+                0.0,
+                0.0,
+                1600.0,
+                1000.0
+              ],
+              "suggested_xy": [
+                1540.0,
+                440.0
+              ],
+              "oob_points": [
+                [
+                  "center",
+                  1760.0,
+                  440.0
+                ],
+                [
+                  "pad:1",
+                  1715.0,
+                  470.0
+                ],
+                [
+                  "pad:2",
+                  1715.0,
+                  410.0
+                ],
+                [
+                  "pad:3",
+                  1805.0,
+                  470.0
+                ],
+                [
+                  "pad:4",
+                  1805.0,
+                  410.0
+                ]
+              ]
+            },
+            "suggestion": "将器件 U2 移回板框安全区域内（例如 (1540.0, 440.0) mil）并复核走线。",
+            "auto_fixable": true,
+            "fix_action": "clamp_pcb_component_inside_outline"
+          },
+          {
+            "rule_id": "L4-PWR-WIDTH",
+            "gate": "L4",
+            "severity": "HIGH",
+            "title": "电源/地走线过细：3V3 线宽仅 6.0 mil（建议 ≥ 15.0 mil）",
+            "message": "网络 '3V3' 的走线 trk_1_3V3（Layer 1）宽度为 6.0 mil，低于电源载流安全基线 15.0 mil，存在压降与温升风险。",
+            "location": {
+              "file": "pcb/PCB1.epcb2",
+              "doc_type": "PCB",
+              "record_type": "LINE",
+              "record_id": "trk_1_3V3",
+              "line_no": 71,
+              "net": "3V3",
+              "x": 450.0,
+              "y": 585.0,
+              "layer": 1
+            },
+            "evidence": {
+              "track_id": "trk_1_3V3",
+              "net": "3V3",
+              "current_width_mil": 6.0,
+              "recommended_width_mil": 20.0
+            },
+            "suggestion": "将电源走线 trk_1_3V3 宽度加宽至 20.0 mil。",
+            "auto_fixable": true,
+            "fix_action": "widen_power_track"
+          },
+          {
+            "rule_id": "L4-DECAP-FAR",
+            "gate": "L4",
+            "severity": "MEDIUM",
+            "title": "去耦电容距离 IC 电源引脚过远：C2 距 U2.1 达 315.16 mil",
+            "message": "供电轨 3V3 上距 U2 最近的去耦电容 C2 间距为 315.16 mil （约 8.0 mm，建议 ≤ 300.0 mil）。",
+            "location": {
+              "file": "pcb/PCB1.epcb2",
+              "doc_type": "PCB",
+              "record_id": "pcb_c5_U2",
+              "designator": "C2",
+              "net": "3V3",
+              "x": 1400.0,
+              "y": 460.0
+            },
+            "evidence": {
+              "ic": "U2",
+              "cap": "C2",
+              "distance_mil": 315.16
+            },
+            "suggestion": "将去耦电容 C2 贴近 U2 的 3V3 电源焊盘摆放以降低电源环路电感。",
+            "auto_fixable": false,
+            "fix_action": ""
+          }
+        ],
+        "metrics": {
+          "board_width_mil": 1600.0,
+          "board_height_mil": 1000.0,
+          "pcb_components": 7,
+          "pcb_tracks": 4,
+          "pcb_pours": 1,
+          "decap_count": 2
+        },
+        "limitations": [
+          "L4 为离线简化几何规则（板框包含、电源线宽、孤线检测、IC 去耦距离），不包含完整板厂 Clearance/丝印/铺铜填充与阻抗仿真。"
+        ],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L5",
+        "name": "ECO 增量改版语义 Diff 与高危拦截门禁",
+        "status": "NOT_RUN",
+        "summary": "单工程核验模式未提供旧版基线工程，L5 增量对比标记为 NOT_RUN。",
+        "finding_count": 0,
+        "blocker_count": 0,
+        "high_count": 0,
+        "findings": [],
+        "metrics": {},
+        "limitations": [
+          "传入 --baseline <old_eprj3> 或调用 eco-diff 命令可激活 L5 语义变更拦截。"
+        ],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L6",
+        "name": "官方客户端实时 ERC/DRC 与覆铜核验（CLI / Run API Gateway）",
+        "status": "NOT_RUN",
+        "summary": "本机未检测到嘉立创 EDA 专业版桌面端 CLI 或运行中的官方 Run API Gateway，L6 诚实标记为 NOT_RUN（不提供投板授权）。",
+        "finding_count": 0,
+        "blocker_count": 0,
+        "high_count": 0,
+        "findings": [],
+        "metrics": {
+          "cli_binary": null,
+          "cli_version": "",
+          "gateway_url": null,
+          "gateway_port": null,
+          "gateway_reachable": false,
+          "token_configured": false,
+          "notes": [
+            "本机未探测到 lceda-pro 或 easyeda-pro 桌面客户端 CLI（需要 v4.1.70+）。",
+            "本机 127.0.0.1:49800-49809 未探测到运行中的官方 eext-run-api-gateway 服务。"
+          ]
+        },
+        "limitations": [
+          "离线规则检查不能替代嘉立创 EDA 专业版桌面端的实时 DRC、真实叠层阻抗、铺铜填充计算与 Gerber/BOM 制造校验。",
+          "本机未探测到 lceda-pro 或 easyeda-pro 桌面客户端 CLI（需要 v4.1.70+）。",
+          "本机 127.0.0.1:49800-49809 未探测到运行中的官方 eext-run-api-gateway 服务。"
+        ],
+        "checker_version": "eda-guard/0.1.0"
+      }
+    ],
+    "eco_report": null,
+    "file_hashes": {
+      "case3_stm32_fault_injection.eprj3": "084bcca0ec04b1755a9e52d5b7f0151569392f24bd995ad82b0b11629a56b6b3",
+      "pcb/PCB1.epcb2": "457d189d7a6d68790ff7446b491a5618fe915e0ddefb37306a9faa199e155a6b",
+      "sch/Schematic1/P1.esch2": "c8b379dbbc04231e0c706d1c82839e03a791773aebf438431f79ac213c6a9329",
+      "sch/Schematic1/Schematic1.ecfg": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    "limitations": [
+      "离线 ERC 基于 .esch2 引脚坐标与导线端点拓扑推导，不包含 SPICE 瞬态/热仿真与芯片数据手册电气参数核对。",
+      "L4 为离线简化几何规则（板框包含、电源线宽、孤线检测、IC 去耦距离），不包含完整板厂 Clearance/丝印/铺铜填充与阻抗仿真。",
+      "传入 --baseline <old_eprj3> 或调用 eco-diff 命令可激活 L5 语义变更拦截。",
+      "离线规则检查不能替代嘉立创 EDA 专业版桌面端的实时 DRC、真实叠层阻抗、铺铜填充计算与 Gerber/BOM 制造校验。",
+      "本机未探测到 lceda-pro 或 easyeda-pro 桌面客户端 CLI（需要 v4.1.70+）。",
+      "本机 127.0.0.1:49800-49809 未探测到运行中的官方 eext-run-api-gateway 服务。"
+    ],
+    "bundle_sha256": "f33c8fa9b282b7ccb7dcf2e9a89ea2776819ed81f96efd8099d25b33a7f00abd"
+  },
+  "after_report": {
+    "tool_version": "eda-guard/0.1.0",
+    "timestamp_utc": "2026-12-25T14:51:11Z",
+    "project_name": "case3_stm32_fault_injection",
+    "project_path": "C:\\Users\\FYQ\\orca\\projects\\赛事\\嘉立创EDA-AI生态热身赛\\eda-guard\\artifacts_tmp\\case3_run",
+    "overall_status": "CONDITIONAL",
+    "release_verdict": "NOT_AUTHORIZED_FOR_FABRICATION",
+    "summary": "离线结构、原理图 ERC、跨文档对账与基础几何门禁全部通过；但因 L6 官方客户端实时 DRC/覆铜未执行（NOT_RUN），总体裁决为 CONDITIONAL（离线通过不等于可投板授权）。",
+    "project_stats": {
+      "source_kind": "eprj3_dir",
+      "schematics": 1,
+      "pcbs": 1,
+      "sch_components": 7,
+      "pcb_components": 7,
+      "sch_nets": 7,
+      "pcb_nets": 7,
+      "pcb_tracks": 4,
+      "board_size_mil": [
+        1600.0,
+        1000.0
+      ]
+    },
+    "gates": [
+      {
+        "gate_id": "L1",
+        "name": "结构与引用完整性门禁",
+        "status": "PASS",
+        "summary": "结构与引用完整性通过：共解析 2 个容器、12 个文档块、256 条记录，无悬空引用。",
+        "finding_count": 0,
+        "blocker_count": 0,
+        "high_count": 0,
+        "findings": [],
+        "metrics": {
+          "containers": 2,
+          "document_blocks": 12,
+          "total_records": 256,
+          "dangling_references": 0,
+          "tracked_files": 4
+        },
+        "limitations": [],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L2",
+        "name": "原理图防幻觉 ERC 门禁",
+        "status": "PASS",
+        "summary": "原理图防幻觉 ERC 通过：核验 7 个器件、22 个引脚、7 个网络，未发现假连接或电源悬空/短路。",
+        "finding_count": 0,
+        "blocker_count": 0,
+        "high_count": 0,
+        "findings": [],
+        "metrics": {
+          "sch_components": 7,
+          "total_pins": 22,
+          "connected_pins": 22,
+          "sch_nets": 7,
+          "wire_segments": 22
+        },
+        "limitations": [
+          "离线 ERC 基于 .esch2 引脚坐标与导线端点拓扑推导，不包含 SPICE 瞬态/热仿真与芯片数据手册电气参数核对。"
+        ],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L3",
+        "name": "原理图 ↔ PCB 跨文档对账门禁",
+        "status": "PASS",
+        "summary": "原理图 ↔ PCB 跨文档对账通过：7 个器件 BOM 一致，22/22 个引脚/焊盘网络 100% 吻合。",
+        "finding_count": 0,
+        "blocker_count": 0,
+        "high_count": 0,
+        "findings": [],
+        "metrics": {
+          "sch_components": 7,
+          "pcb_components": 7,
+          "checked_pins": 22,
+          "matched_pins": 22
+        },
+        "limitations": [],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L4",
+        "name": "PCB 简化几何与可制造基础门禁",
+        "status": "PASS",
+        "summary": "PCB 简化几何与基础可制造规则通过：7 个器件均在板框内，4 条走线线宽与连通性正常，IC 去耦就位。",
+        "finding_count": 0,
+        "blocker_count": 0,
+        "high_count": 0,
+        "findings": [],
+        "metrics": {
+          "board_width_mil": 1600.0,
+          "board_height_mil": 1000.0,
+          "pcb_components": 7,
+          "pcb_tracks": 4,
+          "pcb_pours": 1,
+          "decap_count": 2
+        },
+        "limitations": [
+          "L4 为离线简化几何规则（板框包含、电源线宽、孤线检测、IC 去耦距离），不包含完整板厂 Clearance/丝印/铺铜填充与阻抗仿真。"
+        ],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L5",
+        "name": "ECO 增量改版语义 Diff 与高危拦截门禁",
+        "status": "NOT_RUN",
+        "summary": "单工程核验模式未提供旧版基线工程，L5 增量对比标记为 NOT_RUN。",
+        "finding_count": 0,
+        "blocker_count": 0,
+        "high_count": 0,
+        "findings": [],
+        "metrics": {},
+        "limitations": [
+          "传入 --baseline <old_eprj3> 或调用 eco-diff 命令可激活 L5 语义变更拦截。"
+        ],
+        "checker_version": "eda-guard/0.1.0"
+      },
+      {
+        "gate_id": "L6",
+        "name": "官方客户端实时 ERC/DRC 与覆铜核验（CLI / Run API Gateway）",
+        "status": "NOT_RUN",
+        "summary": "本机未检测到嘉立创 EDA 专业版桌面端 CLI 或运行中的官方 Run API Gateway，L6 诚实标记为 NOT_RUN（不提供投板授权）。",
+        "finding_count": 0,
+        "blocker_count": 0,
+        "high_count": 0,
+        "findings": [],
+        "metrics": {
+          "cli_binary": null,
+          "cli_version": "",
+          "gateway_url": null,
+          "gateway_port": null,
+          "gateway_reachable": false,
+          "token_configured": false,
+          "notes": [
+            "本机未探测到 lceda-pro 或 easyeda-pro 桌面客户端 CLI（需要 v4.1.70+）。",
+            "本机 127.0.0.1:49800-49809 未探测到运行中的官方 eext-run-api-gateway 服务。"
+          ]
+        },
+        "limitations": [
+          "离线规则检查不能替代嘉立创 EDA 专业版桌面端的实时 DRC、真实叠层阻抗、铺铜填充计算与 Gerber/BOM 制造校验。",
+          "本机未探测到 lceda-pro 或 easyeda-pro 桌面客户端 CLI（需要 v4.1.70+）。",
+          "本机 127.0.0.1:49800-49809 未探测到运行中的官方 eext-run-api-gateway 服务。"
+        ],
+        "checker_version": "eda-guard/0.1.0"
+      }
+    ],
+    "eco_report": null,
+    "file_hashes": {
+      "case3_stm32_fault_injection.eprj3": "084bcca0ec04b1755a9e52d5b7f0151569392f24bd995ad82b0b11629a56b6b3",
+      "pcb/PCB1.epcb2": "c16c8428013e0502b1f105b7c817e4451723f905d30c34f411c1ba3e0b861de4",
+      "sch/Schematic1/P1.esch2": "4c6dd0f7a39b3a0534274228bda1e08b499e78049cf8d7656c3f32773fd08752",
+      "sch/Schematic1/Schematic1.ecfg": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    "limitations": [
+      "离线 ERC 基于 .esch2 引脚坐标与导线端点拓扑推导，不包含 SPICE 瞬态/热仿真与芯片数据手册电气参数核对。",
+      "L4 为离线简化几何规则（板框包含、电源线宽、孤线检测、IC 去耦距离），不包含完整板厂 Clearance/丝印/铺铜填充与阻抗仿真。",
+      "传入 --baseline <old_eprj3> 或调用 eco-diff 命令可激活 L5 语义变更拦截。",
+      "离线规则检查不能替代嘉立创 EDA 专业版桌面端的实时 DRC、真实叠层阻抗、铺铜填充计算与 Gerber/BOM 制造校验。",
+      "本机未探测到 lceda-pro 或 easyeda-pro 桌面客户端 CLI（需要 v4.1.70+）。",
+      "本机 127.0.0.1:49800-49809 未探测到运行中的官方 eext-run-api-gateway 服务。"
+    ],
+    "bundle_sha256": "4577b2b8cbdb0c3c6ec801ca4962ea6a11939104a2180ab7331d4c203192c1ff"
+  },
+  "evidence_bundle_sha256": "21601ec631f607d6ce32c943d8c884658d178634205e5772c51daa3123a7e397"
+}

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDA-Guard 工程核验报告 · case1_555_typec_breather</title>
+  <style>
+    :root {
+      --ground: #f7f8fa;
+      --surface: #ffffff;
+      --raised: #f2f4f7;
+      --border: #e3e6ec;
+      --rule: #eef0f4;
+      --control: #cbd2dc;
+      --text: #111827;
+      --muted: #4b5563;
+      --faint: #6b7280;
+      --accent: #1456a0;
+      --pcb-green: #1d7a52;
+      --copper: #b3641a;
+      --pass-bg: #e7f6ee; --pass-ink: #115738;
+      --fail-bg: #fdecec; --fail-ink: #9b1c20;
+      --warn-bg: #fef5e7; --warn-ink: #92400e;
+      --cond-bg: #edf4fc; --cond-ink: #134785;
+      --muted-bg: #f1f3f5; --muted-ink: #4b5563;
+      --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--ground); color: var(--text);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      height: 48px; background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+    }
+    .topbar-inner {
+      width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 14px; color: var(--text);
+    }
+    .brand-sep { color: var(--control); }
+    .brand-scope { color: var(--muted); font-weight: 400; font-family: var(--font-mono); font-size: 13px; }
+    .topbar-meta {
+      display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--faint);
+    }
+    .container {
+      max-width: 1220px; margin: 0 auto; padding: 24px 24px 48px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .title-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0; font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em;
+    }
+    h2 {
+      margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35;
+    }
+    .lead { margin: 6px 0 0; color: var(--muted); font-size: 14px; max-width: 820px; }
+    .verdict-box {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+    }
+    .verdict-sub { font-size: 12px; color: var(--faint); }
+    .kpi-strip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .kpi-cell {
+      padding: 14px 18px; border-right: 1px solid var(--rule);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-label { font-size: 12px; color: var(--faint); }
+    .kpi-val {
+      font-size: 22px; font-weight: 600; line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.small-mono { font-size: 14px; font-family: var(--font-mono); padding-top: 5px; }
+    .kpi-note { font-size: 12px; color: var(--faint); }
+    .main-grid {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .panel-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .sub { font-size: 12px; color: var(--faint); margin: 2px 0 0; }
+    .suggest { font-size: 12px; color: var(--accent); margin-top: 3px; }
+    .seg-group {
+      display: inline-flex; background: var(--raised); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px; gap: 2px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 4px; cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface); color: var(--accent);
+      border: 1px solid var(--border); font-weight: 600;
+    }
+    .cad-stage {
+      padding: 12px; background: #fafbfc; flex: 1; display: flex; flex-direction: column; justify-content: center;
+    }
+    .cad-svg {
+      width: 100%; height: auto; display: block;
+      border: 1px solid var(--rule); border-radius: 4px; background: #fafbfc;
+    }
+    .cad-legend {
+      padding: 10px 18px; border-top: 1px solid var(--rule);
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muted);
+    }
+    .swatch {
+      display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px;
+    }
+    .hidden { display: none !important; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; font-size: 12px; font-weight: 500; color: var(--faint);
+      padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .finding-row { cursor: pointer; }
+    .finding-row:hover { background: #f8fafc; }
+    .finding-row.selected { background: #edf4fc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-size: 12px; }
+    .nowrap { white-space: nowrap; }
+    .fw-500 { font-weight: 500; }
+    .fw-600 { font-weight: 600; }
+    .empty-cell { text-align: center; color: var(--faint); padding: 24px 14px; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 4px;
+      font-size: 11px; font-weight: 600; font-family: var(--font-mono); white-space: nowrap;
+    }
+    .pill-pass { background: var(--pass-bg); color: var(--pass-ink); }
+    .pill-fail { background: var(--fail-bg); color: var(--fail-ink); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .pill-cond { background: var(--cond-bg); color: var(--cond-ink); }
+    .pill-muted { background: var(--muted-bg); color: var(--muted-ink); }
+    .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, .btn {
+      height: 30px; padding: 0 10px; font-size: 12px; border-radius: 6px;
+      border: 1px solid var(--control); background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    .btn:hover { background: var(--raised); }
+    .notice-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+      padding: 12px 16px; color: #92400e; font-size: 13px;
+    }
+    .notice-box strong { display: block; margin-bottom: 4px; }
+    .notice-box ul { margin: 4px 0 0; padding-left: 18px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hash-cell { word-break: break-all; color: var(--muted); }
+    .fault-marker.pulse circle:first-child {
+      stroke-width: 3.2; fill-opacity: 0.3;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 14px; margin-top: 8px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 12px; color: var(--faint);
+    }
+    @media (max-width: 960px) {
+      .main-grid, .two-col { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .kpi-cell { border-bottom: 1px solid var(--rule); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="4" fill="#1456a0"/>
+          <circle cx="8.5" cy="8.5" r="2.6" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+          <circle cx="15.5" cy="15.5" r="2.6" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+          <path d="M10.8 10.8 L13.2 13.2 M15.5 7 L15.5 10 M8.5 14 L8.5 17" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>EDA-Guard</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-scope">case1_555_typec_breather</span>
+      </div>
+      <div class="topbar-meta">
+        <span>eda-guard/0.1.0</span>
+        <span>·</span>
+        <span class="mono">2026-12-25T14:51:07Z</span>
+        <button type="button" class="btn" id="copy-hash-btn" data-hash="780883c46cbe8fe94df7cf8780422068d6796ad3e22f2ac9e45522658353f303">复制证据 SHA-256</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="title-row">
+      <div>
+        <h1>case1_555_typec_breather · 工程防幻觉核验报告</h1>
+        <p class="lead">离线结构、原理图 ERC、跨文档对账与基础几何门禁全部通过；但因 L6 官方客户端实时 DRC/覆铜未执行（NOT_RUN），总体裁决为 CONDITIONAL（离线通过不等于可投板授权）。</p>
+      </div>
+      <div class="verdict-box">
+        <div><span class="pill pill-cond">CONDITIONAL</span></div>
+        <div class="verdict-sub">有条件通过 · 离线通过不等于可投板授权</div>
+      </div>
+    </div>
+
+    <section class="kpi-strip" aria-label="核心核验指标">
+      <div class="kpi-cell">
+        <span class="kpi-label">门禁通过数</span>
+        <span class="kpi-val">4 / 6</span>
+        <span class="kpi-note">L1–L4 离线 · L5 ECO · L6 客户端</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">阻断 / 高危问题</span>
+        <span class="kpi-val" style="color: var(--pass-ink);">0 / 0</span>
+        <span class="kpi-note">总检出 0 项规则记录</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">器件与网络规模</span>
+        <span class="kpi-val">9 · 7</span>
+        <span class="kpi-note">PCB 9 器件 · 7 走线</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">板框几何尺寸</span>
+        <span class="kpi-val small-mono">1600 × 1000 mil</span>
+        <span class="kpi-note">来源格式：eprj3_dir</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">证据包 SHA-256</span>
+        <span class="kpi-val small-mono">780883c46cbe8f…</span>
+        <span class="kpi-note">共锁定 4 个工程文件</span>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>真实坐标工程图纸与故障靶心定位</h2>
+            <p class="sub">依据 .eprj3 容器真实几何坐标渲染 · 点击下方缺陷行可定位对应红圈</p>
+          </div>
+          <div class="seg-group" role="tablist" aria-label="图纸视图切换">
+            <button type="button" class="seg-btn active" data-view="pcb">PCB 布局 (0)</button>
+            <button type="button" class="seg-btn " data-view="sch">原理图拓扑 (0)</button>
+          </div>
+        </div>
+        <div class="cad-stage">
+          <div id="view-pcb" class=""><svg id="svg-pcb" viewBox="0 0 820 500" class="cad-svg" role="img" aria-label="PCB 物理布局与故障定位图">
+<defs>
+<pattern id="cad-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M 24 0 L 0 0 0 24" fill="none" stroke="#EAEEF4" stroke-width="0.7"/>
+</pattern>
+</defs>
+<rect width="820" height="500" fill="#FAFBFC"/>
+<rect width="820" height="500" fill="url(#cad-grid)"/>
+<polygon points="106.0,440.0 714.0,440.0 714.0,60.0 106.0,60.0" fill="#EEF6F1" stroke="#1D7A52" stroke-width="2" stroke-linejoin="miter"/>
+<text x="410.0" y="50.0" text-anchor="middle" fill="#1D7A52" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600">BOARD OUTLINE 1600 × 1000 mil (40.6 × 25.4 mm)</text>
+<polygon points="113.6,432.4 706.4,432.4 706.4,67.6 113.6,67.6" fill="#1D7A52" fill-opacity="0.06" stroke="#1D7A52" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="170.6" y1="250.0" x2="353.0" y2="193.0" stroke="#B3641A" stroke-width="6.50" stroke-linecap="round" opacity="0.85"><title>VBUS · 24.0 mil · L1</title></line>
+<line x1="353.0" y1="193.0" x2="410.0" y2="221.5" stroke="#B3641A" stroke-width="6.50" stroke-linecap="round" opacity="0.85"><title>VBUS · 24.0 mil · L1</title></line>
+<line x1="239.0" y1="250.0" x2="334.0" y2="221.5" stroke="#B3641A" stroke-width="6.50" stroke-linecap="round" opacity="0.85"><title>GND · 24.0 mil · L1</title></line>
+<line x1="334.0" y1="221.5" x2="375.8" y2="193.0" stroke="#B3641A" stroke-width="6.50" stroke-linecap="round" opacity="0.85"><title>GND · 24.0 mil · L1</title></line>
+<line x1="334.0" y1="259.5" x2="558.2" y2="250.0" stroke="#1456A0" stroke-width="3.42" stroke-linecap="round" opacity="0.85"><title>PWM_OUT · 10.0 mil · L1</title></line>
+<line x1="581.0" y1="250.0" x2="626.6" y2="250.0" stroke="#1456A0" stroke-width="3.42" stroke-linecap="round" opacity="0.85"><title>LED_A · 10.0 mil · L1</title></line>
+<line x1="410.0" y1="240.5" x2="482.2" y2="250.0" stroke="#1456A0" stroke-width="3.42" stroke-linecap="round" opacity="0.85"><title>DISCH · 10.0 mil · L1</title></line>
+<g class="cad-comp" data-des="C1"><rect x="343.88" y="183.88" width="41.04" height="18.24" rx="2" fill="#F8FAFC" fill-opacity="0.92" stroke="#64748B" stroke-width="1.2"/>
+<circle cx="353.0" cy="193.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>C1.1 (VBUS)</title></circle>
+<circle cx="375.8" cy="193.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>C1.2 (GND)</title></circle>
+<text x="364.4" y="179.88" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">C1</text></g>
+<g class="cad-comp" data-des="C2"><rect x="256.48" y="297.88" width="41.04" height="18.24" rx="2" fill="#F8FAFC" fill-opacity="0.92" stroke="#64748B" stroke-width="1.2"/>
+<circle cx="265.6" cy="307.0" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>C2.1 (TRIG_TH)</title></circle>
+<circle cx="288.4" cy="307.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>C2.2 (GND)</title></circle>
+<text x="277.0" y="293.88" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">C2</text></g>
+<g class="cad-comp" data-des="C3"><rect x="457.88" y="297.88" width="41.04" height="18.24" rx="2" fill="#F8FAFC" fill-opacity="0.92" stroke="#64748B" stroke-width="1.2"/>
+<circle cx="467.0" cy="307.0" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>C3.1 (CTRL_C)</title></circle>
+<circle cx="489.8" cy="307.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>C3.2 (GND)</title></circle>
+<text x="478.4" y="293.88" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">C3</text></g>
+<g class="cad-comp" data-des="J1"><rect x="161.48" y="240.88" width="86.64" height="18.24" rx="2" fill="#FFFFFF" fill-opacity="0.92" stroke="#1F2937" stroke-width="1.2"/>
+<circle cx="170.6" cy="250.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>J1.1 (VBUS)</title></circle>
+<circle cx="193.4" cy="250.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>J1.2 (VBUS)</title></circle>
+<circle cx="216.2" cy="250.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>J1.3 (GND)</title></circle>
+<circle cx="239.0" cy="250.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>J1.4 (GND)</title></circle>
+<text x="204.8" y="236.88" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">J1</text></g>
+<g class="cad-comp" data-des="LED1"><rect x="617.48" y="240.88" width="41.04" height="18.24" rx="2" fill="#F8FAFC" fill-opacity="0.92" stroke="#64748B" stroke-width="1.2"/>
+<circle cx="626.6" cy="250.0" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>LED1.1 (LED_A)</title></circle>
+<circle cx="649.4" cy="250.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>LED1.2 (GND)</title></circle>
+<text x="638.0" y="236.88" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">LED1</text></g>
+<g class="cad-comp" data-des="R1"><rect x="473.08" y="183.88" width="41.04" height="18.24" rx="2" fill="#F8FAFC" fill-opacity="0.92" stroke="#64748B" stroke-width="1.2"/>
+<circle cx="482.2" cy="193.0" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>R1.1 (VBUS)</title></circle>
+<circle cx="505.0" cy="193.0" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>R1.2 (DISCH)</title></circle>
+<text x="493.6" y="179.88" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">R1</text></g>
+<g class="cad-comp" data-des="R2"><rect x="473.08" y="240.88" width="41.04" height="18.24" rx="2" fill="#F8FAFC" fill-opacity="0.92" stroke="#64748B" stroke-width="1.2"/>
+<circle cx="482.2" cy="250.0" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>R2.1 (DISCH)</title></circle>
+<circle cx="505.0" cy="250.0" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>R2.2 (TRIG_TH)</title></circle>
+<text x="493.6" y="236.88" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">R2</text></g>
+<g class="cad-comp" data-des="R3"><rect x="549.08" y="240.88" width="41.04" height="18.24" rx="2" fill="#F8FAFC" fill-opacity="0.92" stroke="#64748B" stroke-width="1.2"/>
+<circle cx="558.2" cy="250.0" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>R3.1 (PWM_OUT)</title></circle>
+<circle cx="581.0" cy="250.0" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>R3.2 (LED_A)</title></circle>
+<text x="569.6" y="236.88" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">R3</text></g>
+<g class="cad-comp" data-des="U1"><rect x="324.88" y="212.38" width="94.24" height="75.24" rx="2" fill="#FFFFFF" fill-opacity="0.92" stroke="#1F2937" stroke-width="1.2"/>
+<circle cx="334.0" cy="221.5" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>U1.1 (GND)</title></circle>
+<circle cx="334.0" cy="240.5" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>U1.2 (TRIG_TH)</title></circle>
+<circle cx="334.0" cy="259.5" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>U1.3 (PWM_OUT)</title></circle>
+<circle cx="334.0" cy="278.5" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>U1.4 (VBUS)</title></circle>
+<circle cx="410.0" cy="278.5" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>U1.5 (CTRL_C)</title></circle>
+<circle cx="410.0" cy="259.5" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>U1.6 (TRIG_TH)</title></circle>
+<circle cx="410.0" cy="240.5" r="3.4" fill="#D4A13E" stroke="#1E293B" stroke-width="0.7"><title>U1.7 (DISCH)</title></circle>
+<circle cx="410.0" cy="221.5" r="3.4" fill="#C97A2B" stroke="#1E293B" stroke-width="0.7"><title>U1.8 (VBUS)</title></circle>
+<text x="372.0" y="208.38" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">U1</text></g>
+</svg></div>
+          <div id="view-sch" class="hidden"><svg id="svg-sch" viewBox="0 0 820 500" class="cad-svg" role="img" aria-label="原理图拓扑与假连接定位图">
+<rect width="820" height="500" fill="#FCFDFE"/>
+<line x1="112.49" y1="226.2" x2="88.69" y2="226.2" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_J1_1 · Net VBUS</title></line>
+<text x="100.59" y="221.2" text-anchor="middle" fill="#B3641A" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">VBUS</text>
+<line x1="112.49" y1="242.07" x2="88.69" y2="242.07" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_J1_2 · Net VBUS</title></line>
+<line x1="112.49" y1="257.93" x2="88.69" y2="257.93" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_J1_3 · Net GND</title></line>
+<text x="100.59" y="252.93" text-anchor="middle" fill="#B3641A" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">GND</text>
+<line x1="112.49" y1="273.8" x2="88.69" y2="273.8" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_J1_4 · Net GND</title></line>
+<line x1="279.1" y1="273.8" x2="255.29" y2="273.8" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_U1_1 · Net GND</title></line>
+<line x1="279.1" y1="242.07" x2="255.29" y2="242.07" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_U1_2 · Net TRIG_TH</title></line>
+<text x="267.19" y="237.07" text-anchor="middle" fill="#1D7A52" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">TRIG_TH</text>
+<line x1="342.56" y1="242.07" x2="366.37" y2="242.07" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_U1_3 · Net PWM_OUT</title></line>
+<text x="354.47" y="237.07" text-anchor="middle" fill="#1D7A52" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">PWM_OUT</text>
+<line x1="279.1" y1="226.2" x2="255.29" y2="226.2" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_U1_4 · Net VBUS</title></line>
+<line x1="342.56" y1="273.8" x2="366.37" y2="273.8" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_U1_5 · Net CTRL_C</title></line>
+<text x="354.47" y="268.8" text-anchor="middle" fill="#1D7A52" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">CTRL_C</text>
+<line x1="279.1" y1="257.93" x2="255.29" y2="257.93" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_U1_6 · Net TRIG_TH</title></line>
+<line x1="342.56" y1="257.93" x2="366.37" y2="257.93" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_U1_7 · Net DISCH</title></line>
+<text x="354.47" y="252.93" text-anchor="middle" fill="#1D7A52" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">DISCH</text>
+<line x1="342.56" y1="226.2" x2="366.37" y2="226.2" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_U1_8 · Net VBUS</title></line>
+<line x1="294.96" y1="138.93" x2="271.16" y2="138.93" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_C1_1 · Net VBUS</title></line>
+<line x1="326.7" y1="138.93" x2="350.5" y2="138.93" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_C1_2 · Net GND</title></line>
+<line x1="183.89" y1="361.07" x2="160.09" y2="361.07" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_C2_1 · Net TRIG_TH</title></line>
+<line x1="215.63" y1="361.07" x2="239.43" y2="361.07" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_C2_2 · Net GND</title></line>
+<line x1="406.03" y1="361.07" x2="382.23" y2="361.07" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_C3_1 · Net CTRL_C</title></line>
+<line x1="437.77" y1="361.07" x2="461.57" y2="361.07" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_C3_2 · Net GND</title></line>
+<line x1="437.77" y1="186.53" x2="413.97" y2="186.53" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_R1_1 · Net VBUS</title></line>
+<line x1="469.5" y1="186.53" x2="493.3" y2="186.53" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_R1_2 · Net DISCH</title></line>
+<line x1="437.77" y1="265.87" x2="413.97" y2="265.87" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_R2_1 · Net DISCH</title></line>
+<line x1="469.5" y1="265.87" x2="493.3" y2="265.87" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_R2_2 · Net TRIG_TH</title></line>
+<line x1="564.71" y1="250.0" x2="540.9" y2="250.0" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_R3_1 · Net PWM_OUT</title></line>
+<line x1="596.44" y1="250.0" x2="620.24" y2="250.0" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_R3_2 · Net LED_A</title></line>
+<text x="608.34" y="245.0" text-anchor="middle" fill="#1D7A52" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">LED_A</text>
+<line x1="675.78" y1="250.0" x2="651.98" y2="250.0" stroke="#1D7A52" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_LED1_1 · Net LED_A</title></line>
+<line x1="707.51" y1="250.0" x2="731.31" y2="250.0" stroke="#B3641A" stroke-width="1.8" stroke-linecap="round"><title>Wire wl_LED1_2 · Net GND</title></line>
+<g class="cad-comp" data-des="C1"><rect x="294.96" y="129.41" width="31.74" height="19.04" rx="2" fill="#FFFFFF" stroke="#1456A0" stroke-width="1.3"/><text x="310.83" y="125.41" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">C1 100nF</text>
+<circle cx="294.96" cy="138.93" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>C1.1 (1) -> VBUS</title></circle>
+<circle cx="326.7" cy="138.93" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>C1.2 (2) -> GND</title></circle>
+</g>
+<g class="cad-comp" data-des="C2"><rect x="183.89" y="351.55" width="31.74" height="19.04" rx="2" fill="#FFFFFF" stroke="#1456A0" stroke-width="1.3"/><text x="199.76" y="347.55" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">C2 10uF</text>
+<circle cx="183.89" cy="361.07" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>C2.1 (1) -> TRIG_TH</title></circle>
+<circle cx="215.63" cy="361.07" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>C2.2 (2) -> GND</title></circle>
+</g>
+<g class="cad-comp" data-des="C3"><rect x="406.03" y="351.55" width="31.74" height="19.04" rx="2" fill="#FFFFFF" stroke="#1456A0" stroke-width="1.3"/><text x="421.90" y="347.55" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">C3 10nF</text>
+<circle cx="406.03" cy="361.07" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>C3.1 (1) -> CTRL_C</title></circle>
+<circle cx="437.77" cy="361.07" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>C3.2 (2) -> GND</title></circle>
+</g>
+<g class="cad-comp" data-des="J1"><rect x="101.38" y="226.2" width="24.00" height="47.60" rx="2" fill="#FFFFFF" stroke="#1456A0" stroke-width="1.3"/><text x="113.38" y="222.20" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">J1 USB-C-4P</text>
+<circle cx="112.49" cy="226.2" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>J1.1 (P1) -> VBUS</title></circle>
+<circle cx="112.49" cy="242.07" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>J1.2 (P2) -> VBUS</title></circle>
+<circle cx="112.49" cy="257.93" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>J1.3 (P3) -> GND</title></circle>
+<circle cx="112.49" cy="273.8" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>J1.4 (P4) -> GND</title></circle>
+</g>
+<g class="cad-comp" data-des="LED1"><rect x="675.78" y="240.48" width="31.73" height="19.04" rx="2" fill="#FFFFFF" stroke="#1456A0" stroke-width="1.3"/><text x="691.64" y="236.48" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">LED1 LED_GREEN</text>
+<circle cx="675.78" cy="250.0" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>LED1.1 (A) -> LED_A</title></circle>
+<circle cx="707.51" cy="250.0" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>LED1.2 (K) -> GND</title></circle>
+</g>
+<g class="cad-comp" data-des="R1"><rect x="437.77" y="177.01" width="31.73" height="19.04" rx="2" fill="#FFFFFF" stroke="#1456A0" stroke-width="1.3"/><text x="453.63" y="173.01" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">R1 10k</text>
+<circle cx="437.77" cy="186.53" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>R1.1 (1) -> VBUS</title></circle>
+<circle cx="469.5" cy="186.53" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>R1.2 (2) -> DISCH</title></circle>
+</g>
+<g class="cad-comp" data-des="R2"><rect x="437.77" y="256.35" width="31.73" height="19.04" rx="2" fill="#FFFFFF" stroke="#1456A0" stroke-width="1.3"/><text x="453.63" y="252.35" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">R2 47k</text>
+<circle cx="437.77" cy="265.87" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>R2.1 (1) -> DISCH</title></circle>
+<circle cx="469.5" cy="265.87" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>R2.2 (2) -> TRIG_TH</title></circle>
+</g>
+<g class="cad-comp" data-des="R3"><rect x="564.71" y="240.48" width="31.73" height="19.04" rx="2" fill="#FFFFFF" stroke="#1456A0" stroke-width="1.3"/><text x="580.58" y="236.48" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">R3 1k</text>
+<circle cx="564.71" cy="250.0" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>R3.1 (1) -> PWM_OUT</title></circle>
+<circle cx="596.44" cy="250.0" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>R3.2 (2) -> LED_A</title></circle>
+</g>
+<g class="cad-comp" data-des="U1"><rect x="279.1" y="226.2" width="63.46" height="47.60" rx="2" fill="#FFFFFF" stroke="#1456A0" stroke-width="1.3"/><text x="310.83" y="222.20" text-anchor="middle" fill="#111827" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">U1 NE555D</text>
+<circle cx="279.1" cy="273.8" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>U1.1 (GND) -> GND</title></circle>
+<circle cx="279.1" cy="242.07" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>U1.2 (TRIG) -> TRIG_TH</title></circle>
+<circle cx="342.56" cy="242.07" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>U1.3 (OUT) -> PWM_OUT</title></circle>
+<circle cx="279.1" cy="226.2" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>U1.4 (RESET) -> VBUS</title></circle>
+<circle cx="342.56" cy="273.8" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>U1.5 (CTRL) -> CTRL_C</title></circle>
+<circle cx="279.1" cy="257.93" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>U1.6 (THRES) -> TRIG_TH</title></circle>
+<circle cx="342.56" cy="257.93" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>U1.7 (DISCH) -> DISCH</title></circle>
+<circle cx="342.56" cy="226.2" r="3.2" fill="#1D7A52" stroke="#FFFFFF" stroke-width="0.9"><title>U1.8 (VCC) -> VBUS</title></circle>
+</g>
+</svg></div>
+        </div>
+        <div class="cad-legend">
+          <span><i class="swatch" style="background:#1d7a52;"></i>板框 / 信号导线</span>
+          <span><i class="swatch" style="background:#b3641a;"></i>电源铜线 / 电源轨</span>
+          <span><i class="swatch" style="background:#1456a0;"></i>信号走线 / 符号框</span>
+          <span><i class="swatch" style="background:#c4242a;"></i>故障定位靶心 (F#)</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>L1–L6 门禁裁决矩阵</h2>
+            <p class="sub">区分 PASS / FAIL / CONDITIONAL / NOT_RUN，未运行项不冒充通过</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>门禁</th>
+                <th>核验项与结论</th>
+                <th>状态</th>
+                <th class="num">发现</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono fw-600">L1</td><td><div class="fw-500">结构与引用完整性门禁</div><div class="sub">结构与引用完整性通过：共解析 2 个容器、12 个文档块、285 条记录，无悬空引用。</div></td><td><span class="pill pill-pass">PASS</span></td><td class="num mono">0</td></tr><tr><td class="mono fw-600">L2</td><td><div class="fw-500">原理图防幻觉 ERC 门禁</div><div class="sub">原理图防幻觉 ERC 通过：核验 9 个器件、26 个引脚、7 个网络，未发现假连接或电源悬空/短路。</div></td><td><span class="pill pill-pass">PASS</span></td><td class="num mono">0</td></tr><tr><td class="mono fw-600">L3</td><td><div class="fw-500">原理图 ↔ PCB 跨文档对账门禁</div><div class="sub">原理图 ↔ PCB 跨文档对账通过：9 个器件 BOM 一致，26/26 个引脚/焊盘网络 100% 吻合。</div></td><td><span class="pill pill-pass">PASS</span></td><td class="num mono">0</td></tr><tr><td class="mono fw-600">L4</td><td><div class="fw-500">PCB 简化几何与可制造基础门禁</div><div class="sub">PCB 简化几何与基础可制造规则通过：9 个器件均在板框内，7 条走线线宽与连通性正常，IC 去耦就位。</div></td><td><span class="pill pill-pass">PASS</span></td><td class="num mono">0</td></tr><tr><td class="mono fw-600">L5</td><td><div class="fw-500">ECO 增量改版语义 Diff 与高危拦截门禁</div><div class="sub">单工程核验模式未提供旧版基线工程，L5 增量对比标记为 NOT_RUN。</div></td><td><span class="pill pill-muted">NOT_RUN</span></td><td class="num mono">0</td></tr><tr><td class="mono fw-600">L6</td><td><div class="fw-500">官方客户端实时 ERC/DRC 与覆铜核验（CLI / Run API Gateway）</div><div class="sub">本机未检测到嘉立创 EDA 专业版桌面端 CLI 或运行中的官方 Run API Gateway，L6 诚实标记为 NOT_RUN（不提供投板授权）。</div></td><td><span class="pill pill-muted">NOT_RUN</span></td><td class="num mono">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>规则缺陷与证据明细</h2>
+          <p class="sub">每条记录均附带精确的文件路径、记录 ID、坐标证据与修复动作</p>
+        </div>
+        <div class="filter-bar">
+          <select id="filter-gate" aria-label="按门禁筛选">
+            <option value="ALL">全部门禁</option>
+            <option value="L1">L1 结构</option>
+            <option value="L2">L2 原理图 ERC</option>
+            <option value="L3">L3 跨文档对账</option>
+            <option value="L4">L4 PCB 几何</option>
+            <option value="L5">L5 ECO</option>
+            <option value="L6">L6 客户端</option>
+          </select>
+          <select id="filter-sev" aria-label="按严重级别筛选">
+            <option value="ALL">全部级别</option>
+            <option value="BLOCKER">BLOCKER</option>
+            <option value="HIGH">HIGH</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="LOW">LOW</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>标号</th>
+              <th>规则 ID</th>
+              <th>级别</th>
+              <th>问题描述与修复建议</th>
+              <th>对象 / 网络</th>
+              <th class="num">坐标</th>
+              <th>处理方式</th>
+            </tr>
+          </thead>
+          <tbody id="findings-tbody">
+            <tr><td colspan="7" class="empty-cell">所有已执行的离线门禁均未检出缺陷（0 项问题）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+    
+
+    <div class="notice-box">
+      <strong>诚实能力边界与未验证范围声明（Offline Verification Boundary）</strong>
+      <ul><li>离线 ERC 基于 .esch2 引脚坐标与导线端点拓扑推导，不包含 SPICE 瞬态/热仿真与芯片数据手册电气参数核对。</li><li>L4 为离线简化几何规则（板框包含、电源线宽、孤线检测、IC 去耦距离），不包含完整板厂 Clearance/丝印/铺铜填充与阻抗仿真。</li><li>传入 --baseline &lt;old_eprj3&gt; 或调用 eco-diff 命令可激活 L5 语义变更拦截。</li><li>离线规则检查不能替代嘉立创 EDA 专业版桌面端的实时 DRC、真实叠层阻抗、铺铜填充计算与 Gerber/BOM 制造校验。</li><li>本机未探测到 lceda-pro 或 easyeda-pro 桌面客户端 CLI（需要 v4.1.70+）。</li><li>本机 127.0.0.1:49800-49809 未探测到运行中的官方 eext-run-api-gateway 服务。</li></ul>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>SHA-256 工程文件完整性证据清单</h2>
+          <p class="sub">Bundle SHA-256: <span class="mono">780883c46cbe8fe94df7cf8780422068d6796ad3e22f2ac9e45522658353f303</span></p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>工程相对路径</th>
+              <th>SHA-256 摘要</th>
+            </tr>
+          </thead>
+          <tbody><tr><td class="mono">case1_555_typec_breather.eprj3</td><td class="mono hash-cell">ae9acd51f2bbf72b85022e96c9ae3ab2eb4ba689d091ff22e00a2b5386ecfdec</td></tr><tr><td class="mono">pcb/PCB1.epcb2</td><td class="mono hash-cell">2586fe3da3f67e1f8defc404dabe1c985358bdf4083e0b86b8bdb94c10600372</td></tr><tr><td class="mono">sch/Schematic1/P1.esch2</td><td class="mono hash-cell">1a7a348929e599ded6c28319207afacc801a501de925a24b71a7889df6cf55c9</td></tr><tr><td class="mono">sch/Schematic1/Schematic1.ecfg</td><td class="mono hash-cell">e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>EDA-Guard 硬件工程防幻觉核验与增量改版 Agent · #嘉立创EDA AI生态热身赛</span>
+      <span class="mono">C:\Users\FYQ\orca\projects\赛事\嘉立创EDA-AI生态热身赛\eda-guard\cases\case1_555_typec_breather</span>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      const buttons = document.querySelectorAll('.seg-btn[data-view]');
+      const viewPcb = document.getElementById('view-pcb');
+      const viewSch = document.getElementById('view-sch');
+
+      function switchView(v) {
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.view === v));
+        if (viewPcb) viewPcb.classList.toggle('hidden', v !== 'pcb');
+        if (viewSch) viewSch.classList.toggle('hidden', v !== 'sch');
+      }
+      buttons.forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+
+      const gateSel = document.getElementById('filter-gate');
+      const sevSel = document.getElementById('filter-sev');
+      const rows = Array.from(document.querySelectorAll('.finding-row'));
+
+      function applyFilter() {
+        const g = gateSel ? gateSel.value : 'ALL';
+        const s = sevSel ? sevSel.value : 'ALL';
+        rows.forEach(r => {
+          const okG = g === 'ALL' || r.dataset.gate === g;
+          const okS = s === 'ALL' || r.dataset.sev === s;
+          r.classList.toggle('hidden', !(okG && okS));
+        });
+      }
+      if (gateSel) gateSel.addEventListener('change', applyFilter);
+      if (sevSel) sevSel.addEventListener('change', applyFilter);
+
+      rows.forEach(row => {
+        row.addEventListener('click', () => {
+          rows.forEach(r => r.classList.remove('selected'));
+          row.classList.add('selected');
+          if (row.dataset.doc) switchView(row.dataset.doc);
+          document.querySelectorAll('.fault-marker').forEach(m => {
+            m.classList.toggle('pulse', m.dataset.finding === row.dataset.fid);
+          });
+        });
+      });
+
+      const copyBtn = document.getElementById('copy-hash-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const hash = copyBtn.dataset.hash || '';
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(hash).then(() => {
+              copyBtn.textContent = '已复制 SHA-256';
+              setTimeout(() => copyBtn.textContent = '复制证据 SHA-256', 1800);
+            });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
